@@ -32,6 +32,10 @@
 - nexgenhealthapp.com, www.nexgenhealthapp.com -> my-app-targets
 - default -> portfolio-tg
 
+### Portfolio case studies
+- Work links to `/projects/case-studies/system-health-checker` and `/projects/case-studies/log-file-analyzer`. Both use the portfolio host rule and render in `portfolio.service`.
+- Keep these links outside the legacy `/projects/system-health*` and `/projects/log-file-analyzer*` path patterns. Flask still recognizes the old URLs, but a matching listener rule can intercept them before they reach the portfolio.
+
 ## EC2 Services
 
 ### nexgen-server

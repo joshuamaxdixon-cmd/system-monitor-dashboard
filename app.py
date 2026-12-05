@@ -362,7 +362,7 @@ def get_projects():
             "description": "Tool for analyzing CPU, memory, and disk usage to provide real-time system visibility.",
             "tech_stack": "Python, System Monitoring, Scripting",
             "github": SYSTEM_HEALTH_REPO,
-            "project_url": "/projects/system-health-checker",
+            "project_url": "/projects/case-studies/system-health-checker",
             "what_it_does": "Checks core system resources and produces a lightweight health report for troubleshooting and infrastructure awareness.",
             "why_it_matters": "Shows practical scripting skills for monitoring and foundational operations workflows used in cloud and DevOps roles.",
             "architecture": "Lightweight Python utility focused on local system inspection, resource analysis, and clear health reporting logic.",
@@ -404,7 +404,7 @@ def get_projects():
             "description": "Tool for scanning and extracting meaningful operational data from raw log files.",
             "tech_stack": "Python, Log Analysis",
             "github": LOG_FILE_ANALYZER_REPO,
-            "project_url": "/projects/log-file-analyzer",
+            "project_url": "/projects/case-studies/log-file-analyzer",
             "what_it_does": "Analyzes application and system log files to surface errors, warnings, and useful patterns for debugging.",
             "why_it_matters": "Demonstrates strong Python fundamentals and the operational mindset needed for cloud support and DevOps work.",
             "architecture": "Small Python-based log inspection tool focused on parsing files, identifying signal, and surfacing operational patterns.",
@@ -1143,6 +1143,7 @@ def project_cloud_monitor():
 
 
 @app.route("/projects/system-health-checker")
+@app.route("/projects/case-studies/system-health-checker")
 def project_system_health_checker():
     project = get_project_by_slug("system-health-checker")
     return render_project_detail_page(project)
@@ -1155,6 +1156,7 @@ def project_cloud_log_analyzer():
 
 
 @app.route("/projects/log-file-analyzer")
+@app.route("/projects/case-studies/log-file-analyzer")
 def project_log_file_analyzer():
     project = get_project_by_slug("log-file-analyzer")
     return render_project_detail_page(project)
