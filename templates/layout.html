@@ -6,6 +6,16 @@
     <title>{{ page_title }}</title>
     {% if request.endpoint == 'home' %}
     <meta name="google-site-verification" content="z1iCSsqkUNE8hPV5mhK-yWUivl1owenbREQ6OCVEFZk">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.cloudwithjosh.com/">
+    <meta property="og:title" content="{{ site_name }} | {{ owner_name }}">
+    <meta property="og:description" content="Workflow software, AWS deployments, and the tools I build to monitor them.">
+    <meta property="og:image" content="https://www.cloudwithjosh.com{{ url_for('static', filename='img/cloud-with-josh-preview.png') }}">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The Cloud With Josh blue cube with a lit core above an isometric grid.">
+    <meta name="twitter:card" content="summary_large_image">
     {% endif %}
     <meta name="description" content="Joshua Max-Dixon: software and cloud engineer in Columbus, Ohio. Python, Java, AWS, Linux automation, and monitoring. M.S. and B.S. in Computer Science.">
     <link rel="icon" type="image/png" sizes="96x96" href="{{ url_for('static', filename='img/favicon-96.png') }}">

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <title>Cloud With Josh blue cube</title>
+  <defs>
+    <radialGradient id="field" cx="50%" cy="45%" r="66%">
+      <stop stop-color="#102a46"/><stop offset=".62" stop-color="#091728"/><stop offset="1" stop-color="#050c16"/>
+    </radialGradient>
+    <pattern id="grid" width="112" height="56" patternUnits="userSpaceOnUse">
+      <path d="M-56 28 0 0l112 56 56-28M-56 28 0 56 112 0l56 28" fill="none" stroke="#5387ac" stroke-width=".85" opacity=".31"/>
+      <circle cx="56" cy="28" r="1.4" fill="#669ec2" opacity=".5"/>
+    </pattern>
+    <radialGradient id="fade"><stop stop-color="white"/><stop offset=".7" stop-color="#aaa"/><stop offset="1"/></radialGradient>
+    <mask id="grid-fade"><ellipse cx="600" cy="402" rx="670" ry="275" fill="url(#fade)"/></mask>
+    <linearGradient id="top" x1="0" x2="1" y1="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#274f79"/><stop offset=".55" stop-color="#183854"/><stop offset="1" stop-color="#275988"/>
+    </linearGradient>
+    <linearGradient id="left" x2="1" y2=".7"><stop stop-color="#163659"/><stop offset="1" stop-color="#0a192f"/></linearGradient>
+    <linearGradient id="right" x2="1" y2="1"><stop stop-color="#234e76"/><stop offset="1" stop-color="#102844"/></linearGradient>
+    <linearGradient id="edge" x2=".65" y2="1"><stop stop-color="#aff0ff"/><stop offset=".46" stop-color="#65b9ff"/><stop offset="1" stop-color="#367bca"/></linearGradient>
+    <g id="corner" fill="none" stroke="#49718f" stroke-width="1.4"><path d="M0 17V0h17"/></g>
+    <g id="cross" stroke="#699bb9" stroke-width="1.5"><path d="M-5 0H5M0-5V5"/></g>
+  </defs>
+  <rect width="1200" height="630" fill="url(#field)"/>
+  <rect width="1200" height="630" fill="url(#grid)" mask="url(#grid-fade)"/>
+  <g opacity=".62">
+    <use href="#corner" transform="translate(42 38)"/><use href="#corner" transform="translate(1158 38) rotate(90)"/>
+    <use href="#corner" transform="translate(1158 592) rotate(180)"/><use href="#corner" transform="translate(42 592) rotate(270)"/>
+  </g>
+  <g fill="none" stroke="#517999" stroke-width="1.2" stroke-dasharray="4 8" opacity=".65">
+    <path d="M600 56v505M296 358l112-56m383 0 111 56"/>
+    <path d="m315 396 285 142 285-142"/>
+  </g>
+  <g><use href="#cross" x="315" y="396"/><use href="#cross" x="885" y="396"/><use href="#cross" x="600" y="538"/></g>
+  <!-- The outer silhouette and inner wireframe use the homepage cube poster's coordinates. -->
+  <g transform="translate(600 300) scale(3.45) translate(-80 -79)" stroke-linejoin="round">
+    <g stroke="url(#edge)" stroke-width=".95">
+      <path d="M80 22 134 48 80 76 26 48Z" fill="url(#top)"/>
+      <path d="M26 48 80 76V137L26 109Z" fill="url(#left)"/>
+      <path d="M80 76 134 48V109L80 137Z" fill="url(#right)"/>
+    </g>
+    <g fill="none" stroke="#71b6ea" stroke-width=".4" opacity=".46" stroke-dasharray="1.2 1.7">
+      <path d="M80 22v61l54 26M80 83l-54 26"/>
+    </g>
+    <g stroke="#83d6ff" stroke-width=".72">
+      <path d="M80 53 106 66 80 80 54 66Z" fill="#3d80b5" fill-opacity=".63"/>
+      <path d="M54 66 80 80v29L54 95Z" fill="#142f52" fill-opacity=".8"/>
+      <path d="M80 80 106 66v29l-26 14Z" fill="#204e77" fill-opacity=".82"/>
+    </g>
+    <g stroke="#9cdeff" stroke-width=".45">
+      <path d="m80 72 10 5-10 5-10-5Z" fill="#a6e4ff"/>
+      <path d="m70 77 10 5v12l-10-5Z" fill="#387fcd"/>
+      <path d="m80 82 10-5v12l-10 5Z" fill="#68bcfb"/>
+    </g>
+    <g fill="#bcf0ff">
+      <circle cx="80" cy="22" r=".85"/><circle cx="26" cy="48" r=".85"/><circle cx="134" cy="48" r=".85"/>
+    </g>
+  </g>
+</svg>
