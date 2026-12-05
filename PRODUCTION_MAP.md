@@ -10,7 +10,7 @@
 - ALB: my-app-alb
 
 ## Target Groups
-- portfolio-tg -> nexgen-server:5001
+- portfolio-tg-v2 -> nexgen-server:5001 (portfolio.service)
 - my-app-targets -> nexgen-server:5000
 - health-targets -> system-monitor / health route
 - logs-targets -> cloud log analyzer route
@@ -18,23 +18,31 @@
 
 ## Listener Rules
 
+### Priorities 1 and 2 on both listeners
+These rules match only the hosts `cloudwithjosh.com` and `www.cloudwithjosh.com` and the exact paths below. Both issue a permanent redirect (HTTP 301) and preserve the query string.
+
+| Priority | Exact request path | Redirect destination |
+| --- | --- | --- |
+| 1 | `/projects/system-health-checker` | `https://www.cloudwithjosh.com/projects/case-studies/system-health-checker` |
+| 2 | `/projects/log-file-analyzer` | `https://www.cloudwithjosh.com/projects/case-studies/log-file-analyzer` |
+
+The Work page links directly to the destinations. Both case studies render in `portfolio.service`; neither redirect needs the stopped `system-monitor-dashboard` EC2 instance.
+
 ### HTTP :80
-- /projects/system-health* -> health-targets
-- cloudwithjosh.com, www.cloudwithjosh.com -> portfolio-tg
-- nexgenhealthapp.com, www.nexgenhealthapp.com -> my-app-targets
-- default -> redirect to HTTPS
+- 1-2: Exact portfolio redirects above.
+- 3: `/projects/system-health*` -> `health-targets`
+- 4: `cloudwithjosh.com`, `www.cloudwithjosh.com` -> 301 to HTTPS (same host, path, and query)
+- 5: `nexgenhealthapp.com`, `www.nexgenhealthapp.com` -> `my-app-targets`
+- Default: 301 to HTTPS (same host, path, and query)
 
 ### HTTPS :443
-- /projects/log-file-analyzer* -> file-targets
-- /cloud-log-analyzer -> logs-targets
-- /projects/system-health* -> health-targets
-- cloudwithjosh.com, www.cloudwithjosh.com -> portfolio-tg
-- nexgenhealthapp.com, www.nexgenhealthapp.com -> my-app-targets
-- default -> portfolio-tg
-
-### Portfolio case studies
-- Work links to `/projects/case-studies/system-health-checker` and `/projects/case-studies/log-file-analyzer`. Both use the portfolio host rule and render in `portfolio.service`.
-- Keep these links outside the legacy `/projects/system-health*` and `/projects/log-file-analyzer*` path patterns. Flask still recognizes the old URLs, but a matching listener rule can intercept them before they reach the portfolio.
+- 1-2: Exact portfolio redirects above.
+- 3: `/projects/log-file-analyzer*` -> `file-targets`
+- 4: `/cloud-log-analyzer` -> `logs-targets`
+- 5: `/projects/system-health*` -> `health-targets`
+- 6: `cloudwithjosh.com`, `www.cloudwithjosh.com` -> `portfolio-tg-v2`
+- 7: `nexgenhealthapp.com`, `www.nexgenhealthapp.com` -> `my-app-targets`
+- Default: `portfolio-tg-v2`
 
 ## EC2 Services
 
