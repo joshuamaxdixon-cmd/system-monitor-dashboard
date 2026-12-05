@@ -4,6 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ page_title }}</title>
+    {% if request.endpoint == 'home' %}
+    <meta name="google-site-verification" content="z1iCSsqkUNE8hPV5mhK-yWUivl1owenbREQ6OCVEFZk">
+    {% endif %}
     <meta name="description" content="Joshua Max-Dixon: software and cloud engineer in Columbus, Ohio. Python, Java, AWS, Linux automation, and monitoring. M.S. and B.S. in Computer Science.">
     <link rel="icon" type="image/png" sizes="96x96" href="{{ url_for('static', filename='img/favicon-96.png') }}">
     <script type="importmap">{"imports":{"three":"/static/js/three.module.min.js"}}</script>
