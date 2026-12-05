@@ -3,6 +3,7 @@ import boto3
 import time
 import os
 import json
+import mimetypes
 import sqlite3
 import psutil
 from functools import wraps
@@ -16,6 +17,7 @@ except ImportError:
     psycopg2 = None
     RealDictCursor = None
 
+mimetypes.add_type("image/webp", ".webp")
 app = Flask(__name__)
 
 SQLITE_DB = "monitoring.db"
@@ -75,8 +77,9 @@ def get_projects():
             "featured_work": {
                 "field": "Language access",
                 "summary": "Unkue Translate — where global languages meet local languages and dialects, starting with Liberia.",
-                "image": "unkue-preview.webp",
-                "size": (432, 773),
+                "image": "unkue-preview-card.webp",
+                "directory_icon": "unkue-mark.webp",
+                "size": (168, 300),
                 "alt": "Unkue’s Winter interface showing a text field, microphone, and English and Kpelle language selectors.",
             },
         },
@@ -96,8 +99,8 @@ def get_projects():
                 "field": "Healthcare workflows",
                 "summary": "I built intake and role-specific workspaces so front-desk staff, nurses, and providers can follow the same visit through each handoff.",
                 "decision": "One visit record governs every transition. Each workspace reads that state instead of keeping a separate queue that can fall out of sync.",
-                "image": "nexgen-check-in.webp",
-                "size": (760, 516),
+                "image": "nexgen-check-in-card.webp",
+                "size": (416, 282),
                 "alt": "Public NexGEN check-in page with intake, queue, and provider workflows.",
                 "action": "Visit live product",
             },
@@ -200,6 +203,9 @@ def get_projects():
             "featured_work": {
                 "field": "Cloud infrastructure",
                 "title": "Age Evolution on AWS",
+                "image": "age-evolution.svg",
+                "size": (64, 64),
+                "alt": "Age Evolution orbit mark.",
                 "summary": "I deployed the company site with S3 and CloudFront behind a custom HTTPS domain.",
                 "decision": "A hosted form collects inquiries without a dedicated application server.",
                 "action": "Read infrastructure case study",
@@ -308,8 +314,8 @@ def get_projects():
             "featured_work": {
                 "field": "School publishing",
                 "decision": "Flask and Jinja generate static pages for S3, so school announcements don’t depend on a running Python server.",
-                "image": "howard-academy.webp",
-                "size": (800, 533),
+                "image": "howard-academy-card.webp",
+                "size": (224, 149),
                 "alt": "Howard Academy’s Mighty Eagles artwork from the public school website.",
             },
         },

@@ -62,13 +62,13 @@
 }
 .flagship .work-art {
     width: 100%; margin: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
-    height: 220px; min-height: 0; max-height: none; overflow: hidden
+    height: 154px; min-height: 0; max-height: none; overflow: hidden
 }
 .flagship .unkue-translate {grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; padding: 10px 8%; aspect-ratio: auto; grid-template-rows: minmax(0,1fr)}
 .flagship .unkue-translate .work-screen {height: 100%; width: auto; object-fit: contain}
 .unkue-signature {background: #0c1b29eb; border-radius: 6px; padding: 8px 13px}
-.flagship .nexgen-healthcare {display: grid; justify-items: center; align-items: start; padding: 12px 6% 0; background: #13263a}
-.flagship .nexgen-healthcare img {width: 100%; height: auto; border-radius: 4px 4px 0 0}
+.flagship .nexgen-healthcare {display: grid; place-items: center; grid-template-rows: minmax(0,1fr); padding: 8px; background: #13263a}
+.flagship .nexgen-healthcare img {height: 100%; width: auto; max-width: 100%; object-fit: contain; border-radius: 4px}
 .feature-copy {min-width: 0}
 .flagship .feature-copy {padding: 20px 24px 12px; flex: 1; display: flex; flex-direction: column; align-items: start}
 .feature-meta {display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; color: var(--muted)}
@@ -113,6 +113,9 @@
 .directory-actions {margin-top: auto}
 .directory .decision {padding-top: 8px}
 .directory-actions a {margin-top: 6px}
+.directory-heading {display: flex; align-items: center; gap: 14px; max-width: 100%}
+.directory-heading .project-thumb {justify-self: center; width: auto; height: auto; max-width: 100%; max-height: 68px; border-radius: 4px}
+.directory-heading:has(.project-thumb) {display: grid; grid-template-columns: 104px minmax(0,1fr); margin-bottom: 8px}
 .page-heading {margin: 0 0 26px}
 .work-group {margin-top: 34px}
 .work-group .directory {margin-top: 12px}
@@ -165,7 +168,9 @@
     .work-section-head {margin-bottom: 10px}
     .feature-pair, .directory, .proof-grid {grid-template-columns: minmax(0,1fr); gap: 14px}
     .flagship .feature-copy {padding: 16px 16px 8px}
-    .flagship .work-art {height: 162px}
+    .flagship .work-art {height: 120px}
+    .directory-heading:has(.project-thumb) {grid-template-columns: 80px minmax(0,1fr)}
+    .directory-heading .project-thumb {max-height: 54px}
     .index-entry {grid-template-columns: 44px minmax(0,1fr); gap: 10px; padding-block: 16px 6px}
     .index-entry .work-art, .index-entry .company-mark, .file-mark {width: 44px; height: 44px}
     .feature-copy h3, .directory h3 {font-size: 20px}

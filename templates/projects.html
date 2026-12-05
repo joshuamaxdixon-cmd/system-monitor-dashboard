@@ -16,8 +16,17 @@
         {% for project in items %}
         {% set detail = project.featured_work|default({}) %}
         <article id="{{ project.slug }}">
-            <span class="status-text" data-state="{{ project.status|lower }}">{{ project.status|capitalize }}</span>
-            <h3>{{ detail.title or project.title }}</h3>
+            <div class="directory-heading">
+                {% if detail.image %}
+                <img class="project-thumb" src="{{ url_for('static', filename='img/' ~ (detail.directory_icon or detail.image)) }}"
+                     width="{{ 96 if detail.directory_icon else detail.size[0] }}" height="{{ 96 if detail.directory_icon else detail.size[1] }}"
+                     alt="{{ '' if detail.directory_icon else detail.alt }}" loading="lazy" decoding="async">
+                {% endif %}
+                <div>
+                    <span class="status-text" data-state="{{ project.status|lower }}">{{ project.status|capitalize }}</span>
+                    <h3>{{ detail.title or project.title }}</h3>
+                </div>
+            </div>
             <p>{{ project.directory_summary or detail.summary or project.description }}</p>
             {% if detail.decision and not project.preview_url %}<p class="decision">{{ detail.decision }}</p>{% endif %}
             <div class="directory-actions">
