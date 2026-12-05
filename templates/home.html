@@ -1,385 +1,105 @@
 {% extends "layout.html" %}
 
 {% block content %}
-<!-- ===== HERO ===== -->
-<section class="hero">
-    <div class="hero-main">
-        <div class="hero-content reveal in">
-            <div class="hero-tagline">CLOUD ARCHITECT<span class="dot">·</span>SYSTEMS ENGINEER<span class="dot">·</span>OPERATOR</div>
-            <h1 class="hero-name">
-                <span class="first">Joshua</span>
-                <span class="last">Max-Dixon</span>
-            </h1>
-            <p class="hero-desc">
-                I develop Python web applications, deploy systems on AWS, and build Linux automation and monitoring tools. M.S. and B.S. in Computer Science, with hands-on experience across software development, cloud hosting, and IT operations.
-            </p>
-            <div class="hero-ctas">
-                <a href="#projects" class="btn btn-primary">Explore Projects <span class="arrow">→</span></a>
-                <a href="#capabilities" class="btn btn-ghost">View Architecture <span class="arrow">→</span></a>
-                <a href="#about" class="btn btn-ghost">Experience &amp; Credentials <span class="arrow">→</span></a>
-            </div>
-
-            <div class="trusted">
-                <span class="trusted-label">TRUSTED BY PRODUCTION</span>
-                <span class="trusted-item">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 11.7c0 .3 0 .6.1.8.1.2.2.5.3.7 0 .1.1.1.1.2 0 .1 0 .2-.1.2l-.5.3-.1.1c-.1 0-.2 0-.2-.1l-.4-.4c-.1-.1-.2-.3-.3-.5-.5.6-1.1.9-1.9.9-.5 0-1-.2-1.3-.5-.3-.3-.5-.7-.5-1.3 0-.5.2-1 .6-1.3.4-.3 1-.5 1.7-.5.2 0 .5 0 .7.1.2 0 .5.1.7.1v-.5c0-.5-.1-.9-.3-1.1-.2-.2-.6-.3-1.1-.3-.2 0-.5 0-.7.1-.2.1-.5.1-.7.2h-.2s-.1 0-.1-.1v-.4c0-.1 0-.1.1-.2.1 0 .1-.1.2-.1.2-.1.4-.2.7-.3.3-.1.5-.1.8-.1.7 0 1.1.1 1.4.4.3.3.5.8.5 1.4v1.7zm-2.4.9c.2 0 .4 0 .7-.1s.4-.2.6-.3c.1-.1.2-.2.2-.3 0-.1.1-.2.1-.4v-.2c-.2 0-.4-.1-.6-.1h-.6c-.4 0-.7.1-.9.2-.2.1-.3.4-.3.6 0 .2.1.4.2.5.1.1.4.1.6.1zm4.8.6c-.1 0-.1 0-.2-.1 0 0-.1-.1-.1-.2L7.5 8.6c0-.1-.1-.2-.1-.2 0-.1 0-.1.1-.2h.6c.1 0 .2 0 .2.1 0 0 .1.1.1.2l.9 3.7.9-3.7c0-.1.1-.2.1-.2.1 0 .1-.1.2-.1h.5c.1 0 .2 0 .2.1 0 0 .1.1.1.2l.9 3.7.9-3.7c0-.1.1-.2.1-.2.1 0 .1-.1.2-.1h.5c.1 0 .1 0 .2.1 0 0 .1.1 0 .2 0 0 0 .1-.1.2L13.2 13c0 .1-.1.2-.1.2-.1 0-.1.1-.2.1h-.5c-.1 0-.2 0-.2-.1 0 0-.1-.1-.1-.2l-.9-3.6-.9 3.6c0 .1-.1.2-.1.2-.1 0-.1.1-.2.1H9.5zm7.6.2c-.3 0-.5 0-.8-.1-.3-.1-.5-.2-.6-.2-.1-.1-.2-.1-.2-.2v-.1V13c0-.1.1-.2.2-.2 0 0 .1 0 .1.1.1 0 .1.1.2.1.2.1.4.2.7.2.3.1.5.1.7.1.4 0 .7-.1.9-.2.2-.1.3-.3.3-.6 0-.2-.1-.3-.2-.5-.1-.1-.4-.2-.7-.4l-1-.3c-.5-.2-.9-.4-1.1-.7-.2-.3-.4-.6-.4-.9 0-.3.1-.5.2-.8.1-.2.3-.4.5-.6.2-.2.5-.3.7-.4.3-.1.6-.1 1-.1.2 0 .3 0 .5.1.1 0 .3.1.4.1.1 0 .3.1.4.1l.3.1c.1 0 .1.1.2.1 0 0 .1.1.1.2v.4c0 .1-.1.2-.2.2-.1 0-.2 0-.4-.1-.5-.2-1-.3-1.5-.3-.3 0-.6.1-.8.2-.2.1-.3.3-.3.5 0 .2.1.4.2.5.2.1.4.3.8.4l1 .3c.5.2.9.4 1.1.6.2.3.3.6.3.9 0 .3-.1.6-.2.8-.1.2-.3.4-.5.6-.2.2-.5.3-.8.4-.4.1-.7.2-1.1.2zM21 17c-2.5 1.9-6.2 2.9-9.4 2.9-4.5 0-8.5-1.7-11.6-4.4-.2-.2 0-.6.3-.4 3.3 1.9 7.4 3.1 11.6 3.1 2.8 0 5.9-.6 8.7-1.8.4-.1.8.3.4.6zm1-1.2c-.3-.4-2.1-.2-2.9-.1-.2 0-.3-.2-.1-.3 1.4-1 3.7-.7 4-.4.3.4-.1 2.7-1.4 3.8-.2.2-.4.1-.3-.1.3-.8 1-2.6.7-2.9z"/></svg>
-                    aws
-                </span>
-                <span class="trusted-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="6" rx="8" ry="2.5"/><path d="M4 6v6c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5V6M4 12v6c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-6"/></svg>
-                    S3
-                </span>
-                <span class="trusted-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12c0 5-4 9-9 9s-9-4-9-9 4-9 9-9 9 4 9 9z"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
-                    CloudFront
-                </span>
-                <span class="trusted-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 6h6M6 9v6M18 9v6M9 18h6"/></svg>
-                    Route 53
-                </span>
-                <span class="trusted-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg>
-                    EC2
-                </span>
-                <span class="trusted-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L4 6v6c0 5 3.5 9.5 8 10 4.5-.5 8-5 8-10V6l-8-4z"/><path d="M9 12l2 2 4-4"/></svg>
-                    ACM
-                </span>
-                <span class="trusted-item">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.8 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2.9-.3 2-.4 3-.4s2.1.1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.5 4.5-1.5 7.8-5.8 7.8-10.9 0-6.3-5.2-11.5-11.5-11.5z"/></svg>
-                    GitHub Actions
-                </span>
-            </div>
-        </div>
-
-        <div class="hero-visual">
-            <canvas id="cubeCanvas"></canvas>
-        </div>
+<section class="intro" aria-labelledby="name-heading">
+    <p class="intro-label">Cloud &amp; systems engineer <span>/</span> Columbus, Ohio</p>
+    <h1 class="hero-name" id="name-heading"><span class="first">Joshua</span> <span class="last">Max-Dixon</span></h1>
+    <div class="hero-visual" aria-hidden="true">
+        <svg class="cube-poster" viewBox="0 0 160 160" fill="none" stroke="#63b5ff" stroke-width="1.4">
+            <path d="M80 22 134 48 80 76 26 48Z" fill="#142e52"/>
+            <path d="M26 48 80 76V137L26 109Z" fill="#0c1b30"/>
+            <path d="M80 76 134 48V109L80 137Z" fill="#102845"/>
+            <path d="M80 53 106 66 80 80 54 66Z M54 66V95L80 109 106 95V66 M80 80V109" stroke="#87d7ff"/>
+        </svg>
+        <canvas id="cubeCanvas"></canvas>
     </div>
-
-    <!-- Status panel + Infra footprint -->
-    <div class="hero-side">
-        <div class="status-panel reveal in">
-            <div class="status-header">
-                <span class="status-title">SYSTEM STATUS</span>
-                <span class="status-badge-pill">
-                    <span class="pulse-dot"></span>
-                    All Systems Operational
-                </span>
-            </div>
-
-            <div class="service-row">
-                <div class="service-name-wrap">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/><circle cx="12" cy="12" r="2"/></svg>
-                    </div>
-                    NexGEN Healthcare
-                </div>
-                <span class="service-status">Live ›</span>
-            </div>
-
-            <div class="service-row">
-                <div class="service-name-wrap">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18"/></svg>
-                    </div>
-                    Age Evolution Platform
-                </div>
-                <span class="service-status">Live ›</span>
-            </div>
-
-            <div class="service-row">
-                <div class="service-name-wrap">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 18a4 4 0 000-8 6 6 0 00-11.5-1.5A4 4 0 006 18z"/></svg>
-                    </div>
-                    Cloud Monitoring
-                </div>
-                <span class="service-status">Live ›</span>
-            </div>
-
-            <div class="service-row">
-                <div class="service-name-wrap">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9-9 9-9-9z"/><path d="M9 12l3 3 3-3"/></svg>
-                    </div>
-                    Infrastructure
-                </div>
-                <span class="service-status">Healthy ›</span>
-            </div>
-
-            <div class="deployment-velocity">
-                <div class="dv-header">
-                    <span>DEPLOYMENT VELOCITY</span>
-                    <span class="dv-period">This Month ▾</span>
-                </div>
-                <div class="dv-grid">
-                    <div class="dv-stat">
-                        <div class="dv-label">Deployments</div>
-                        <div class="dv-value" data-count="24">0</div>
-                    </div>
-                    <div class="dv-stat">
-                        <div class="dv-label">Uptime</div>
-                        <div class="dv-value" data-count="99.98" data-suffix="%">0%</div>
-                    </div>
-                    <div class="dv-stat">
-                        <div class="dv-label">Incidents</div>
-                        <div class="dv-value" data-count="0">0</div>
-                    </div>
-                </div>
-            </div>
+    <div class="intro-copy">
+        <p>I build workflow software, deploy it on AWS, and write the tools that tell me how it’s running.</p>
+        <div class="hero-ctas">
+            <a href="#projects" class="btn btn-primary">Explore my work <span aria-hidden="true">→</span></a>
+            <a href="#about" class="work-link">Experience &amp; education</a>
         </div>
-
-        <div class="infra-card reveal in">
-            <div class="infra-card-header">
-                INFRASTRUCTURE FOOTPRINT
-                <span class="infra-live-badge"><span class="pulse-dot"></span>LIVE</span>
-            </div>
-            <div class="infra-meta">
-                <div class="infra-region-row">
-                    <span class="infra-region">AWS Global</span>
-                    <span class="infra-region-count">5 regions</span>
-                </div>
-                <div class="infra-primary">us-east-2 (Primary)</div>
-            </div>
-            <div class="map-container">
-                <svg id="worldMap" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-                    <defs>
-                        <filter id="nodeGlow" x="-80%" y="-80%" width="260%" height="260%">
-                            <feGaussianBlur stdDeviation="2.5" result="blur"/>
-                            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-                        </filter>
-                        <filter id="arcGlow" x="-20%" y="-80%" width="140%" height="260%">
-                            <feGaussianBlur stdDeviation="1.8" result="blur"/>
-                            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-                        </filter>
-                        <radialGradient id="mapBg" cx="25%" cy="40%" r="60%">
-                            <stop offset="0%" stop-color="rgba(59,130,246,0.06)"/>
-                            <stop offset="100%" stop-color="rgba(2,6,14,0)"/>
-                        </radialGradient>
-                    </defs>
-                    <rect width="400" height="160" fill="url(#mapBg)"/>
-                    <g id="mapGrid" stroke="rgba(59,130,246,0.07)" stroke-width="0.5" fill="none"></g>
-                    <g id="mapDots" fill="rgba(148,163,184,0.32)"></g>
-                    <g id="arcs"></g>
-                    <g id="regionPins"></g>
-                    <g id="regionLabels" fill="rgba(148,163,184,0.65)" font-size="4.5" font-family="monospace" letter-spacing="0.04em"></g>
-                    <line id="scanLine" x1="0" y1="0" x2="0" y2="160" stroke="rgba(96,165,250,0.35)" stroke-width="0.8" opacity="0"/>
-                </svg>
-            </div>
-            <div class="infra-stats">
-                <div><span class="infra-stat-val">5</span><span class="infra-stat-lbl">Regions</span></div>
-                <div><span class="infra-stat-val">190+</span><span class="infra-stat-lbl">Countries</span></div>
-                <div><span class="infra-stat-val">&lt;20ms</span><span class="infra-stat-lbl">Avg Latency</span></div>
-            </div>
-        </div>
+        <p class="degree-note">M.S. and B.S. in Computer Science · WGU</p>
     </div>
 </section>
 
-<!-- ===== FEATURED SYSTEMS ===== -->
-<section id="projects">
-    <div class="section-head">
+<section id="projects" aria-labelledby="featured-heading">
+    <div class="section-head work-section-head">
         <div>
-            <div class="section-label">FEATURED SYSTEMS</div>
-            <div class="section-desc">Production systems engineered for scale, reliability, and real-world impact.</div>
+            <h2 id="featured-heading">Featured projects</h2>
+            <p class="work-intro">My work at Age Evolution (Core System Intelligence), and my contributions to the Secure File Drop team.</p>
         </div>
-        <a href="/projects" class="section-link">View all projects →</a>
+        <a href="/projects" class="work-link">Project directory <span aria-hidden="true">→</span></a>
     </div>
-
-    <div class="featured-grid">
-        <!-- NexGEN Healthcare -->
-        <div class="feature-card reveal">
-            <div class="feature-inner">
-                <div class="feature-content">
-                    <span class="live-badge"><span class="pulse-dot"></span>LIVE SYSTEM</span>
-                    <h3 class="feature-title">NexGEN Healthcare</h3>
-                    <p class="feature-desc">A multi-role healthcare workflow system with a canonical state engine, internal messaging, and role-aware operational workflows.</p>
-                    <div class="stack-label">TECH STACK</div>
-                    <div class="stack-pills">
-                        <span class="pill">Flask</span>
-                        <span class="pill">Gunicorn</span>
-                        <span class="pill">AWS EC2</span>
-                        <span class="pill">Systemd</span>
-                        <span class="pill">GitHub Actions</span>
-                    </div>
-                    <div class="stat-grid">
-                        <div class="stat-item"><div class="stat-label">Workflows</div><div class="stat-value">12+</div></div>
-                        <div class="stat-item"><div class="stat-label">Roles</div><div class="stat-value">3</div></div>
-                        <div class="stat-item"><div class="stat-label">Deployments</div><div class="stat-value">40+</div></div>
-                        <div class="stat-item"><div class="stat-label">Uptime</div><div class="stat-value">99.9%</div></div>
-                    </div>
-                    <a href="{{ featured.project_url }}" class="feature-cta">View System
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </a>
+    {% for group in [featured_projects[:2], featured_projects[2:]] if group %}
+    {% set flagship = loop.first %}
+    <div class="{{ 'feature-pair' if flagship else 'work-index' }}">
+    {% for project in group %}
+        {% set work = project.featured_work %}
+        <article id="{{ project.slug }}" class="portfolio-work {{ 'flagship' if flagship else 'index-entry' }}">
+            {% if work.image %}
+            <div class="work-art {{ project.slug }}">
+                <img class="work-screen" src="{{ url_for('static', filename='img/' ~ work.image) }}" alt="{{ work.alt }}" loading="lazy" decoding="async"
+                     width="{{ work.size[0] }}" height="{{ work.size[1] }}">
+                {% if project.slug == 'unkue-translate' %}
+                <div class="unkue-signature" aria-hidden="true">
+                    <img src="{{ url_for('static', filename='img/unkue-mark.webp') }}" width="48" height="48" alt="">
+                    <span>Unkue Translate</span>
                 </div>
-                <!-- NexGEN UI mockup -->
-                <div class="nexgen-mockup">
-                    <div class="nm-header">
-                        <div class="nm-logo"></div>
-                        <div class="nm-title">NexGEN</div>
-                    </div>
-                    <div class="nm-body">
-                        <div class="nm-sidebar">
-                            <div class="nm-nav-item active">Dashboard</div>
-                            <div class="nm-nav-item">Visits</div>
-                            <div class="nm-nav-item">Messages</div>
-                            <div class="nm-nav-item">Patients</div>
-                            <div class="nm-nav-item">Reports</div>
-                            <div class="nm-nav-item">Settings</div>
-                        </div>
-                        <div class="nm-main">
-                            <div class="nm-section-title">SYSTEM OVERVIEW</div>
-                            <div class="nm-cards">
-                                <div class="nm-card"><div class="nm-card-label">Visits</div><div class="nm-card-value">22</div></div>
-                                <div class="nm-card"><div class="nm-card-label">Active</div><div class="nm-card-value">12</div></div>
-                                <div class="nm-card"><div class="nm-card-label">Pending</div><div class="nm-card-value">3</div></div>
-                            </div>
-                            <div class="nm-section-title">ACTIVE VISITS</div>
-                            <div class="nm-list-item"><span>Patient #1024</span><span class="nm-list-status">Active</span></div>
-                            <div class="nm-list-item"><span>Patient #1025</span><span class="nm-list-status">Active</span></div>
-                            <div class="nm-list-item"><span>Patient #1026</span><span class="nm-list-status">Active</span></div>
-                            <div class="nm-section-title" style="margin-top:5px">RECENT ACTIVITY</div>
-                            <div class="nm-list-item" style="background:transparent;font-size:5px;color:var(--muted)"><span>Visit completed</span><span>2m ago</span></div>
-                            <div class="nm-list-item" style="background:transparent;font-size:5px;color:var(--muted)"><span>Provider login</span><span>5m ago</span></div>
-                        </div>
-                    </div>
-                </div>
+                {% endif %}
             </div>
-        </div>
-
-        <!-- Age Evolution Platform -->
-        <div class="feature-card reveal">
-            <div class="feature-inner">
-                <div class="feature-content">
-                    <span class="live-badge"><span class="pulse-dot"></span>LIVE PLATFORM</span>
-                    <h3 class="feature-title">Age Evolution Platform</h3>
-                    <p class="feature-desc">Production-grade frontend infrastructure deployed on AWS with global CDN delivery, custom domain, and real user capture.</p>
-                    <div class="stack-label">TECH STACK</div>
-                    <div class="stack-pills">
-                        <span class="pill">S3</span>
-                        <span class="pill">CloudFront</span>
-                        <span class="pill">Route 53</span>
-                        <span class="pill">ACM</span>
-                        <span class="pill">Formspree</span>
-                    </div>
-                    <div class="stat-grid">
-                        <div class="stat-item"><div class="stat-label">Performance</div><div class="stat-value">98</div></div>
-                        <div class="stat-item"><div class="stat-label">Global Reach</div><div class="stat-value">190+</div></div>
-                        <div class="stat-item"><div class="stat-label">Availability</div><div class="stat-value">99.99%</div></div>
-                        <div class="stat-item"><div class="stat-label">Load Time</div><div class="stat-value">&lt;600ms</div></div>
-                    </div>
-                    <a href="{{ featured_infrastructure.project_url }}" class="feature-cta">View Platform
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </a>
-                </div>
-                <!-- Age Evolution mini globe -->
-                <div class="ae-mockup">
-                    <canvas id="aeGlobeCanvas"></canvas>
-                    <div class="ae-overlay-card">
-                        <div class="ae-overlay-label">AGE EVOLUTION</div>
-                        <div class="ae-overlay-title">Welcome to Age Evolution</div>
-                        <div class="ae-overlay-desc">Operational software for real-world business processes.</div>
-                        <div class="ae-overlay-btn">Get Started</div>
-                    </div>
-                </div>
+            {% elif project.slug == 'secure-file-drop' %}
+            <div class="file-mark" aria-hidden="true">PR<br><b>#9</b></div>
+            {% elif project.slug == 'age-evolution' %}
+            <img class="company-mark" src="{{ url_for('static', filename='img/age-evolution.svg') }}" width="56" height="56" alt="">
+            {% endif %}
+            <div class="feature-copy">
+                <p class="feature-meta">{{ work.field }} <span class="status-text" data-state="{{ project.status|lower }}">{{ project.status|capitalize }}</span></p>
+                <h3>{{ work.title or project.title }}</h3>
+                <p>{{ work.summary or project.description }}</p>
+                <p class="decision">{{ work.decision }}</p>
+                <a class="work-link card-action" href="{{ project.live_url if project.slug == 'nexgen-healthcare' else project.project_url }}" aria-label="{{ work.action or project.action }}: {{ work.title or project.title }}">{{ work.action or project.action }} <span aria-hidden="true">→</span></a>
             </div>
-        </div>
+        </article>
+    {% endfor %}
+    </div>
+    {% endfor %}
+</section>
+
+<section id="architecture" aria-labelledby="tools-heading">
+    <h2 class="band-title" id="tools-heading">Architecture &amp; operations</h2>
+    <p class="work-intro">This portfolio runs behind a load balancer on EC2. Its Flask application has its own Gunicorn service, separate from NexGEN. My engineering tools cover deployment, health checks, and log analysis.</p>
+    <div class="tool-list">
+        {% for project in projects %}
+        <a href="{{ project.project_url }}"><strong>{{ project.title }}</strong><span>Case study <i aria-hidden="true">→</i></span></a>
+        {% endfor %}
+        <a href="https://github.com/joshuamaxdixon-cmd/system-monitor-dashboard/blob/main/.github/workflows/deploy.yml"><strong>Deployment pipeline</strong><span>Workflow source <i aria-hidden="true">→</i></span></a>
     </div>
 </section>
 
-<!-- ===== ALL PROJECTS CAROUSEL ===== -->
-<section>
-    <div class="section-head">
+<section id="capabilities" aria-labelledby="skills">
+    <h2 class="band-title" id="skills">Engineering capabilities</h2>
+    <div class="proof-grid">
         <div>
-            <div class="section-label">ALL PROJECTS</div>
-            <div class="section-desc">Systems and tools built to solve real problems and scale in production.</div>
+            <h3>Cloud delivery</h3>
+            <p>For Age Evolution’s public site, I paired S3 with CloudFront, Route 53, and ACM. Static delivery keeps DNS and HTTPS independent of an application runtime.</p>
+            <a class="work-link" href="/projects/age-evolution">Read the AWS case study →</a>
         </div>
-        <a href="/projects" class="section-link">Browse all →</a>
-    </div>
-
-    <div class="projects-wrap reveal">
-        <div class="projects-scroll" id="projectsScroll">
-            {% for project in projects %}
-            <div class="project-card">
-                <div class="project-icon">
-                    {% if "Health" in project.title %}
-                        <svg viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>
-                    {% elif "Log" in project.title %}
-                        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6M9 9h2"/></svg>
-                    {% elif "Monitoring" in project.title %}
-                        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 10h18M8 4v14M16 4v14"/></svg>
-                    {% elif "Pipeline" in project.title %}
-                        <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="4"/></svg>
-                    {% else %}
-                        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-                    {% endif %}
-                </div>
-                <div class="project-title">{{ project.title }}</div>
-                <div class="project-desc">{{ project.description | truncate(80) }}</div>
-                <span class="project-status"><span class="pulse-dot"></span>Live</span>
-            </div>
-            {% endfor %}
-            <!-- extra static cards to match reference -->
-            <div class="project-card">
-                <div class="project-icon">
-                    <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="4"/></svg>
-                </div>
-                <div class="project-title">Deployment Pipeline</div>
-                <div class="project-desc">GitHub Actions CI/CD with environment promotion.</div>
-                <span class="project-status"><span class="pulse-dot"></span>Live</span>
-            </div>
+        <div><h3>Backend workflows</h3>
+            <p>In NexGEN, intake, staff messaging, and provider handoffs share a single visit state. Each role sees its part of the same workflow.</p>
+            <a class="work-link" href="/projects/nexgen-healthcare">Read the NexGEN case study →</a>
         </div>
-        <button class="carousel-arrow" id="carouselNext" aria-label="Next projects">
-            <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
-        </button>
-    </div>
-</section>
-
-<!-- ===== CORE CAPABILITIES ===== -->
-<section id="capabilities">
-    <span id="architecture" aria-hidden="true"></span>
-    <span id="skills" aria-hidden="true"></span>
-    <div class="section-head">
-        <div>
-            <div class="section-label">CORE CAPABILITIES</div>
-            <div class="section-desc">Areas of engineering expertise and operational excellence.</div>
-        </div>
-    </div>
-
-    <div class="capabilities reveal">
-        <div class="cap-grid">
-            {% for group in skill_groups[:5] %}
-            <div class="cap-col">
-                <div class="cap-icon">
-                    {% if loop.index == 1 %}
-                        <svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg>
-                    {% elif loop.index == 2 %}
-                        <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><path d="M8 6h8M6 8v8M18 8v8M8 18h8"/></svg>
-                    {% elif loop.index == 3 %}
-                        <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 21V9a3 3 0 016 0v6a3 3 0 006 0"/></svg>
-                    {% elif loop.index == 4 %}
-                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33h0a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51h0a1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v0a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
-                    {% else %}
-                        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0114 0"/></svg>
-                    {% endif %}
-                </div>
-                <div class="cap-title">{{ group.title }}</div>
-                <ul class="cap-list">
-                    {% for skill in group.skills %}
-                        <li>{{ skill }}</li>
-                    {% endfor %}
-                </ul>
-            </div>
-            {% endfor %}
+        <div><h3>Delivery &amp; monitoring</h3>
+            <p>GitHub Actions restarts the portfolio service and checks the homepage. A Flask dashboard tracks runtime health and records metrics in CloudWatch.</p>
+            <a class="work-link" href="/projects/cloud-monitor">Read the monitoring case study →</a>
         </div>
     </div>
 </section>
 
-<!-- ===== CONTACT ===== -->
 <section id="about" aria-labelledby="about-heading">
     <div class="section-head">
         <div>
-            <h2 class="section-label" id="about-heading">EXPERIENCE &amp; EDUCATION</h2>
+            <h2 class="band-title" id="about-heading">Experience &amp; education</h2>
             <p class="section-desc">Software development, cloud hosting, and practical operations experience.</p>
         </div>
     </div>
@@ -395,10 +115,10 @@
             <p><strong>Staffmark / FedEx Supply Chain · June 2019–February 2020.</strong> Forklift operator promoted to supervisor at the Philips worksite, with responsibility for warehouse workflows and new employee training.</p>
         </div>
         <div>
-            <h3>Western Governors University</h3>
+            <h3 id="education">Western Governors University (WGU)</h3>
             <ul>
-                <li>M.S. Computer Science · October 2026</li>
-                <li>B.S. Computer Science · September 2026</li>
+                <li>Master of Science in Computer Science · October 2026</li>
+                <li>Bachelor of Science in Computer Science · September 2026</li>
             </ul>
             <h3>Certifications &amp; Credentials</h3>
             <ul>
@@ -416,8 +136,8 @@
 <section aria-labelledby="additional-work-heading">
     <div class="section-head">
         <div>
-            <h2 class="section-label" id="additional-work-heading">ADDITIONAL TECHNICAL WORK</h2>
-            <p class="section-desc">Academic projects and independent prototypes from my engineering portfolio.</p>
+            <h2 class="band-title" id="additional-work-heading">Academic projects</h2>
+            <p class="section-desc">Selected academic work from my computer science studies.</p>
         </div>
     </div>
     <div class="resume-grid">
@@ -431,64 +151,40 @@
             <p class="resume-meta">WGU academic lab · Bash, Ubuntu/Debian</p>
             <p>Scripts for logged package updates, user and group administration with deletion safeguards, network and DNS checks, and archive integrity verification, documented in an operational runbook.</p>
         </article>
-        <article>
-            <h3>SchoolVault Howard Academy Website</h3>
-            <p class="resume-meta">Independent prototype · Flask, Jinja, HTML/CSS, Amazon S3</p>
-            <p>Responsive public-school website with Flask/Jinja routing and automated static export for S3 hosting.</p>
-        </article>
     </div>
 </section>
 
 <!-- ===== CONTACT ===== -->
-<section id="contact">
-    <div class="contact-card reveal">
-        <div>
-            <h3 class="contact-heading">Let's Build Something Reliable</h3>
-            <p class="contact-sub">Based in Columbus, Ohio. Open to software development, cloud, and IT operations opportunities, and conversations about backend systems, Linux automation, and reliable infrastructure.</p>
-        </div>
-        <div>
-            <div class="contact-block-label">GET IN TOUCH</div>
-            <a href="mailto:{{ owner_email }}" class="contact-email">{{ owner_email }}</a>
-        </div>
-        <div>
-            <div class="contact-block-label">CONNECT</div>
-            <div class="social-row">
-                <a href="{{ github_profile }}" class="social-btn" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.8 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2.9-.3 2-.4 3-.4s2.1.1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.5 4.5-1.5 7.8-5.8 7.8-10.9 0-6.3-5.2-11.5-11.5-11.5z"/></svg>
-                </a>
-                <a href="{{ linkedin_profile }}" class="social-btn" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-                </a>
-                <a href="mailto:{{ owner_email }}" class="social-btn" aria-label="Email">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
-                </a>
-            </div>
-        </div>
-    </div>
+<section id="contact" class="contact-band" aria-labelledby="contact-heading">
+    <div><h2 class="band-title" id="contact-heading">Let’s build something reliable.</h2>
+    <p>Based in Columbus, Ohio. Open to software, cloud engineering, and IT operations opportunities.</p></div>
+    <div class="contact-actions"><a class="work-link" href="mailto:{{ owner_email }}">{{ owner_email }}</a>
+        <a class="work-link" href="{{ github_profile }}">GitHub</a><a class="work-link" href="{{ linkedin_profile }}">LinkedIn</a></div>
 </section>
 
-<footer class="portfolio-footer">
-    <div class="footer-inner">
-        <div>&copy; 2026 {{ owner_name }}. All rights reserved.</div>
-        <div style="font-style:italic">Built with precision. Deployed with purpose.</div>
-        <div>Last updated: November 2026</div>
-    </div>
-</footer>
+<footer class="portfolio-footer"><div class="footer-inner">
+    <span>&copy; 2026 {{ owner_name }}</span><a class="work-link" href="#top">Back to top ↑</a>
+</div></footer>
 {% endblock %}
 
 {% block scripts %}
 <script type="module">
-import * as THREE from 'three';
-
 /* ===== HERO CUBE ===== */
-(() => {
+(async () => {
     const canvas = document.getElementById('cubeCanvas');
-    if (!canvas) return;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    if (motion.matches) {
+        await new Promise(resolve => motion.addEventListener('change', resolve, {once:true}));
+    }
+    let THREE;
+    try { THREE = await import('three'); } catch { return; }
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
     camera.position.set(0, 0, 6);
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    let renderer;
+    try { renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true }); }
+    catch { canvas.hidden = true; return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 
     const group = new THREE.Group();
     scene.add(group);
@@ -504,7 +200,7 @@ import * as THREE from 'three';
 
     const glowMat = new THREE.ShaderMaterial({
         vertexShader: `varying vec3 vNormal; void main(){ vNormal = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
-        fragmentShader: `varying vec3 vNormal; void main(){ float intensity = pow(0.6 - dot(vNormal, vec3(0.0,0.0,1.0)), 2.5); gl_FragColor = vec4(0.23, 0.51, 0.96, 1.0) * intensity; }`,
+        fragmentShader: `varying vec3 vNormal; void main(){ float rim = 1.0 - abs(normalize(vNormal).z); gl_FragColor = vec4(0.23, 0.51, 0.96, 0.12 * rim * rim); }`,
         blending: THREE.AdditiveBlending, side: THREE.BackSide, transparent: true, depthWrite: false
     });
     scene.add(new THREE.Mesh(new THREE.SphereGeometry(2.0, 32, 32), glowMat));
@@ -517,297 +213,33 @@ import * as THREE from 'three';
 
     function resize() {
         const r = canvas.getBoundingClientRect();
+        if (!r.width || !r.height) return;
         renderer.setSize(r.width, r.height, false);
         camera.aspect = r.width / r.height;
         camera.updateProjectionMatrix();
     }
-    window.addEventListener('resize', resize); resize();
+    new ResizeObserver(resize).observe(canvas.parentElement); resize();
 
     function animate(t) {
         group.rotation.y += 0.003;
         group.rotation.x = 0.4 + Math.sin(t * 0.0005) * 0.05;
         coreMesh.rotation.y -= 0.005; coreMesh.rotation.x += 0.003;
         renderer.render(scene, camera);
-        requestAnimationFrame(animate);
+        canvas.parentElement.classList.add('cube-ready');
     }
-    requestAnimationFrame(animate);
+    let onScreen = false;
+    function syncMotion() {
+        renderer.setAnimationLoop(onScreen && !document.hidden && !motion.matches ? animate : null);
+    }
+    new IntersectionObserver(([entry]) => {
+        onScreen = entry.isIntersecting;
+        syncMotion();
+    }).observe(canvas);
+    document.addEventListener('visibilitychange', syncMotion);
+    motion.addEventListener('change', syncMotion);
+    canvas.addEventListener('webglcontextlost', () => canvas.parentElement.classList.remove('cube-ready'));
 })();
 
-/* ===== AGE EVOLUTION GLOBE ===== */
-(() => {
-    const canvas = document.getElementById('aeGlobeCanvas');
-    if (!canvas) return;
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-    camera.position.set(0, 0, 5);
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-    const earthRadius = 0.85;
-    const earthMat = new THREE.MeshBasicMaterial({ color: 0x0a1828 });
-    const earth = new THREE.Mesh(new THREE.SphereGeometry(earthRadius, 48, 48), earthMat);
-    earth.rotation.x = 0.15; earth.rotation.y = -0.6;
-    scene.add(earth);
-
-    const loader = new THREE.TextureLoader();
-    loader.crossOrigin = 'anonymous';
-    const textureUrls = [
-        '/static/img/earth-night.jpg',
-        'https://unpkg.com/three-globe@2.31.1/example/img/earth-night.jpg',
-        'https://cdn.jsdelivr.net/npm/three-globe@2.31.1/example/img/earth-night.jpg'
-    ];
-    function tryLoad(i) {
-        if (i >= textureUrls.length) return;
-        loader.load(textureUrls[i], (tex) => {
-            tex.colorSpace = THREE.SRGBColorSpace;
-            earthMat.map = tex; earthMat.color.set(0xffffff); earthMat.needsUpdate = true;
-        }, undefined, () => tryLoad(i + 1));
-    }
-    tryLoad(0);
-
-    const atmMat = new THREE.ShaderMaterial({
-        vertexShader: `varying vec3 vNormal; void main(){ vNormal = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
-        fragmentShader: `varying vec3 vNormal; void main(){ float intensity = pow(0.7 - dot(vNormal, vec3(0.0,0.0,1.0)), 2.0); gl_FragColor = vec4(0.3,0.6,1.0,1.0) * intensity; }`,
-        blending: THREE.AdditiveBlending, side: THREE.BackSide, transparent: true, depthWrite: false
-    });
-    scene.add(new THREE.Mesh(new THREE.SphereGeometry(earthRadius * 1.1, 32, 32), atmMat));
-
-    function resize() {
-        const r = canvas.getBoundingClientRect();
-        renderer.setSize(r.width, r.height, false);
-        camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
-    }
-    window.addEventListener('resize', resize); resize();
-
-    function animate() { earth.rotation.y += 0.0012; renderer.render(scene, camera); requestAnimationFrame(animate); }
-    requestAnimationFrame(animate);
-})();
 </script>
 
-<script>
-/* ===== WORLD MAP — GEOGRAPHIC DOT CONTINENTS ===== */
-(() => {
-    const SVG_NS = 'http://www.w3.org/2000/svg';
-    const map       = document.getElementById('worldMap');
-    const dotsGroup = document.getElementById('mapDots');
-    const pinsGroup = document.getElementById('regionPins');
-    const arcsGroup = document.getElementById('arcs');
-    const gridGroup = document.getElementById('mapGrid');
-    const labelsGroup = document.getElementById('regionLabels');
-    const scanLine  = document.getElementById('scanLine');
-    if (!map) return;
-
-    /* ── Graticule grid ── */
-    for (let x = 40; x < 400; x += 40) {
-        const l = document.createElementNS(SVG_NS, 'line');
-        l.setAttribute('x1', x); l.setAttribute('y1', 0);
-        l.setAttribute('x2', x); l.setAttribute('y2', 160);
-        gridGroup.appendChild(l);
-    }
-    for (let y = 32; y < 160; y += 32) {
-        const l = document.createElementNS(SVG_NS, 'line');
-        l.setAttribute('x1', 0); l.setAttribute('y1', y);
-        l.setAttribute('x2', 400); l.setAttribute('y2', y);
-        gridGroup.appendChild(l);
-    }
-
-    /* ── Dot pattern for continent fill ── */
-    const defs = map.querySelector('defs');
-    const pat = document.createElementNS(SVG_NS, 'pattern');
-    pat.setAttribute('id','ldots'); pat.setAttribute('width','4.5'); pat.setAttribute('height','4.5');
-    pat.setAttribute('patternUnits','userSpaceOnUse');
-    const pd = document.createElementNS(SVG_NS, 'circle');
-    pd.setAttribute('cx','1.8'); pd.setAttribute('cy','1.8'); pd.setAttribute('r','0.95');
-    pd.setAttribute('fill','rgba(148,163,184,0.44)');
-    pat.appendChild(pd); defs.appendChild(pat);
-
-    /* ── Real continent outlines [lon, lat] → SVG ── */
-    const gx = lon => ((lon + 180) / 360 * 400).toFixed(1);
-    const gy = lat => ((90 - lat)  / 180 * 160).toFixed(1);
-    const pts = arr => arr.map(([lo,la]) => `${gx(lo)},${gy(la)}`).join(' L ');
-
-    const continents = [
-        // North America
-        [[-141,70],[-167,68],[-164,55],[-150,59],[-143,60],[-130,55],[-126,50],
-         [-124,47],[-122,38],[-118,34],[-115,30],[-109,23],[-90,16],[-83,10],
-         [-77,9],[-76,18],[-81,26],[-80,25],[-80,33],[-76,38],[-71,42],
-         [-67,45],[-65,47],[-60,46],[-53,47],[-53,52],[-55,56],
-         [-64,63],[-65,66],[-93,63],[-95,59],[-110,62],[-125,60],[-138,60],[-141,70]],
-        // Greenland
-        [[-73,83],[-20,83],[-18,70],[-25,65],[-45,60],[-52,65],[-57,70],[-65,75],[-73,83]],
-        // South America
-        [[-80,10],[-78,3],[-72,-5],[-68,-10],[-63,-20],[-58,-30],[-52,-33],
-         [-48,-28],[-43,-23],[-39,-14],[-35,-5],[-37,3],[-52,5],
-         [-60,5],[-67,2],[-72,2],[-77,5],[-80,10]],
-        // Europe
-        [[-10,36],[-6,36],[3,43],[10,44],[14,46],[20,55],[25,60],
-         [28,70],[20,70],[15,69],[5,62],[0,57],[-3,58],
-         [-5,58],[-15,65],[-25,65],[-24,60],[-10,45],[-10,36]],
-        // British Isles (small)
-        [[-6,50],[-2,50],[0,52],[0,54],[-4,58],[-6,58],[-8,54],[-6,50]],
-        // Africa
-        [[-5,36],[5,36],[12,37],[20,37],[25,30],[32,30],[38,22],[43,12],
-         [50,12],[44,11],[42,2],[40,-2],[40,-10],[35,-15],[32,-20],
-         [28,-30],[25,-34],[18,-34],[12,-28],[10,-20],[8,-10],[5,-5],
-         [2,5],[-2,5],[-8,5],[-10,5],[-15,10],[-17,15],[-17,25],[-10,30],[-5,36]],
-        // Asia (main body)
-        [[28,70],[40,70],[60,72],[80,73],[100,72],[120,68],[140,60],
-         [145,44],[145,35],[140,35],[130,32],[120,30],[115,22],[105,10],
-         [100,5],[104,2],[108,2],[110,5],[115,8],[120,22],[130,32],
-         [140,35],[145,40],[150,45],[150,55],[142,55],[135,48],[128,50],
-         [122,52],[120,56],[110,55],[100,52],[90,48],[80,45],[70,42],
-         [60,40],[50,35],[42,35],[40,38],[35,36],[28,36],[25,35],
-         [20,42],[20,55],[28,70]],
-        // Japan (simplified)
-        [[131,31],[132,33],[134,35],[136,37],[138,38],[140,40],[142,43],
-         [141,44],[139,42],[137,39],[135,35],[133,33],[131,31]],
-        // Australia
-        [[114,-22],[120,-18],[130,-12],[137,-14],[140,-18],[145,-18],
-         [150,-24],[153,-28],[153,-33],[148,-38],[144,-38],[140,-36],
-         [135,-35],[130,-32],[126,-34],[122,-34],[115,-34],[112,-26],[114,-22]],
-        // New Zealand (north island)
-        [[172,-37],[175,-36],[178,-37],[178,-40],[175,-41],[172,-40],[172,-37]],
-    ];
-
-    continents.forEach(coords => {
-        const d = `M ${pts(coords)} Z`;
-        // Dot-pattern fill
-        const fill = document.createElementNS(SVG_NS, 'path');
-        fill.setAttribute('d', d); fill.setAttribute('fill', 'url(#ldots)');
-        dotsGroup.appendChild(fill);
-        // Faint coastline edge
-        const edge = document.createElementNS(SVG_NS, 'path');
-        edge.setAttribute('d', d); edge.setAttribute('fill', 'none');
-        edge.setAttribute('stroke', 'rgba(148,163,184,0.22)');
-        edge.setAttribute('stroke-width', '0.4');
-        edge.setAttribute('stroke-linejoin', 'round');
-        dotsGroup.appendChild(edge);
-    });
-
-    /* ── AWS regions ── */
-    const regions = [
-        { x: 80,  y: 56,  label: 'us-east-2',         primary: true },
-        { x: 202, y: 50,  label: 'eu-west-1' },
-        { x: 308, y: 74,  label: 'ap-se-1' },
-        { x: 344, y: 108, label: 'ap-se-2' },
-        { x: 114, y: 100, label: 'sa-east-1' },
-    ];
-    const primary = regions[0];
-
-    /* ── Arcs ── */
-    regions.slice(1).forEach((dest, i) => {
-        const mx = (primary.x + dest.x) / 2;
-        const my = (primary.y + dest.y) / 2;
-        const lift = Math.min(Math.abs(dest.x - primary.x) * 0.38, 54);
-        const d = `M ${primary.x} ${primary.y} Q ${mx} ${my - lift} ${dest.x} ${dest.y}`;
-        const len = Math.hypot(dest.x - primary.x, dest.y - primary.y) * 1.25 + lift;
-        const dur = (3.0 + i * 0.55).toFixed(2);
-        const begin = (i * 0.48).toFixed(2);
-
-        // ghost base
-        const base = document.createElementNS(SVG_NS, 'path');
-        base.setAttribute('d', d); base.setAttribute('fill', 'none');
-        base.setAttribute('stroke', 'rgba(59,130,246,0.13)');
-        base.setAttribute('stroke-width', '0.7');
-        arcsGroup.appendChild(base);
-
-        // glow halo
-        const glow = document.createElementNS(SVG_NS, 'path');
-        glow.setAttribute('d', d); glow.setAttribute('fill', 'none');
-        glow.setAttribute('stroke', 'rgba(96,165,250,0.18)');
-        glow.setAttribute('stroke-width', '4');
-        glow.setAttribute('filter', 'url(#arcGlow)');
-        arcsGroup.appendChild(glow);
-
-        // bright packet
-        const pkt = document.createElementNS(SVG_NS, 'path');
-        pkt.setAttribute('d', d); pkt.setAttribute('fill', 'none');
-        pkt.setAttribute('stroke', '#60a5fa');
-        pkt.setAttribute('stroke-width', '1.6');
-        pkt.setAttribute('stroke-linecap', 'round');
-        pkt.setAttribute('stroke-dasharray', `${(len * 0.13).toFixed(1)} ${len.toFixed(1)}`);
-        pkt.setAttribute('stroke-dashoffset', len.toFixed(1));
-        const a1 = document.createElementNS(SVG_NS, 'animate');
-        a1.setAttribute('attributeName','stroke-dashoffset');
-        a1.setAttribute('from', len.toFixed(1)); a1.setAttribute('to', (-(len*0.13)).toFixed(1));
-        a1.setAttribute('dur', `${dur}s`); a1.setAttribute('begin', `${begin}s`);
-        a1.setAttribute('repeatCount','indefinite');
-        pkt.appendChild(a1); arcsGroup.appendChild(pkt);
-
-        // echo trail (slower, fainter)
-        const trail = document.createElementNS(SVG_NS, 'path');
-        trail.setAttribute('d', d); trail.setAttribute('fill', 'none');
-        trail.setAttribute('stroke', 'rgba(147,197,253,0.55)');
-        trail.setAttribute('stroke-width', '0.9');
-        trail.setAttribute('stroke-linecap', 'round');
-        trail.setAttribute('stroke-dasharray', `${(len * 0.07).toFixed(1)} ${len.toFixed(1)}`);
-        trail.setAttribute('stroke-dashoffset', (len * 0.85).toFixed(1));
-        const a2 = document.createElementNS(SVG_NS, 'animate');
-        a2.setAttribute('attributeName','stroke-dashoffset');
-        a2.setAttribute('from', (len * 0.85).toFixed(1)); a2.setAttribute('to', (-(len*0.07)).toFixed(1));
-        a2.setAttribute('dur', `${dur}s`); a2.setAttribute('begin', `${begin}s`);
-        a2.setAttribute('repeatCount','indefinite');
-        trail.appendChild(a2); arcsGroup.appendChild(trail);
-    });
-
-    /* ── Region pins ── */
-    regions.forEach(r => {
-        if (r.primary) {
-            // Three expanding rings at different phases
-            [[2.5,'2.0s','0s','3;11;3'],['1.8s','0.7s','2.5;9;2.5'],['1.2s','1.4s','2;7;2']].forEach(([_,dur,begin,vals]) => {
-                const ring = document.createElementNS(SVG_NS, 'circle');
-                ring.setAttribute('cx', r.x); ring.setAttribute('cy', r.y); ring.setAttribute('r', '3');
-                ring.setAttribute('fill', 'none'); ring.setAttribute('stroke', '#3b82f6');
-                ring.setAttribute('stroke-width', '0.7');
-                const ar = document.createElementNS(SVG_NS, 'animate');
-                ar.setAttribute('attributeName', 'r'); ar.setAttribute('values', vals);
-                ar.setAttribute('dur', dur); ar.setAttribute('begin', begin); ar.setAttribute('repeatCount','indefinite');
-                const ao = document.createElementNS(SVG_NS, 'animate');
-                ao.setAttribute('attributeName', 'opacity'); ao.setAttribute('values', '0.9;0;0.9');
-                ao.setAttribute('dur', dur); ao.setAttribute('begin', begin); ao.setAttribute('repeatCount','indefinite');
-                ring.appendChild(ar); ring.appendChild(ao); pinsGroup.appendChild(ring);
-            });
-            // Core dot
-            const core = document.createElementNS(SVG_NS, 'circle');
-            core.setAttribute('cx', r.x); core.setAttribute('cy', r.y);
-            core.setAttribute('r', '3'); core.setAttribute('fill', '#93c5fd');
-            core.setAttribute('filter', 'url(#nodeGlow)');
-            pinsGroup.appendChild(core);
-        } else {
-            // Secondary: outer ring + inner dot
-            const ring = document.createElementNS(SVG_NS, 'circle');
-            ring.setAttribute('cx', r.x); ring.setAttribute('cy', r.y);
-            ring.setAttribute('r', '4.5'); ring.setAttribute('fill', 'none');
-            ring.setAttribute('stroke', 'rgba(59,130,246,0.45)'); ring.setAttribute('stroke-width', '0.6');
-            pinsGroup.appendChild(ring);
-            const dot = document.createElementNS(SVG_NS, 'circle');
-            dot.setAttribute('cx', r.x); dot.setAttribute('cy', r.y);
-            dot.setAttribute('r', '2'); dot.setAttribute('fill', '#3b82f6');
-            dot.setAttribute('filter', 'url(#nodeGlow)');
-            pinsGroup.appendChild(dot);
-        }
-
-        // Label
-        const lbl = document.createElementNS(SVG_NS, 'text');
-        lbl.setAttribute('x', r.x + (r.primary ? 0 : 5));
-        lbl.setAttribute('y', r.y - (r.primary ? 7 : 4));
-        lbl.setAttribute('text-anchor', r.primary ? 'middle' : 'start');
-        lbl.textContent = r.label;
-        labelsGroup.appendChild(lbl);
-    });
-
-    /* ── Scan line ── */
-    if (scanLine) {
-        const at = document.createElementNS(SVG_NS, 'animateTransform');
-        at.setAttribute('attributeName', 'transform'); at.setAttribute('type', 'translate');
-        at.setAttribute('values', '-2 0;402 0;-2 0'); at.setAttribute('dur', '5s');
-        at.setAttribute('repeatCount', 'indefinite');
-        const ao = document.createElementNS(SVG_NS, 'animate');
-        ao.setAttribute('attributeName', 'opacity'); ao.setAttribute('values', '0;0.7;0.7;0');
-        ao.setAttribute('keyTimes', '0;0.05;0.95;1'); ao.setAttribute('dur', '5s');
-        ao.setAttribute('repeatCount', 'indefinite');
-        scanLine.appendChild(at); scanLine.appendChild(ao);
-    }
-})();
-</script>
 {% endblock %}

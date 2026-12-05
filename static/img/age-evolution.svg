@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Age Evolution">
+  <defs>
+    <radialGradient id="ae-glow" cx="50%" cy="50%" r="55%">
+      <stop offset="55%" stop-color="#63e0d1" stop-opacity="0"/>
+      <stop offset="92%" stop-color="#63e0d1" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#63e0d1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ae-orbit" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#63e0d1"/>
+      <stop offset="100%" stop-color="#ff9347"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="32" cy="32" r="30" fill="url(#ae-glow)"/>
+
+  <circle cx="32" cy="32" r="20" fill="#04060a" stroke="#63e0d1" stroke-width="1.5" stroke-opacity="0.85"/>
+
+  <ellipse cx="26" cy="24" rx="6" ry="4" fill="#63e0d1" fill-opacity="0.18"/>
+
+  <g transform="rotate(-22 32 32)">
+    <ellipse cx="32" cy="32" rx="28" ry="9.5" fill="none" stroke="url(#ae-orbit)" stroke-width="1.5" stroke-opacity="0.8"/>
+  </g>
+
+  <circle cx="58" cy="22" r="2.6" fill="#ff9347"/>
+</svg>

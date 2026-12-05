@@ -25,14 +25,14 @@ USING_POSTGRES = bool(DATABASE_URL and psycopg2)
 SITE_NAME = "Cloud With Josh"
 OWNER_NAME = "Joshua Max-Dixon"
 OWNER_TITLE = "Cloud & Systems Engineer"
-OWNER_EMAIL = "Joshuamaxdixon@gmail.com"
+OWNER_EMAIL = "joshuamaxdixon@gmail.com"
 GITHUB_PROFILE = "https://github.com/joshuamaxdixon-cmd"
 LINKEDIN_PROFILE = "https://www.linkedin.com/in/joshua-max-dixon-6861b01b3"
 
 SYSTEM_MONITOR_REPO = "https://github.com/joshuamaxdixon-cmd/system-monitor-dashboard"
-SYSTEM_HEALTH_REPO = "https://github.com/joshuamaxdixon-cmd/system-health-checker.git"
-CLOUD_LOG_ANALYZER_REPO = "https://github.com/joshuamaxdixon-cmd/cloud-log-analyzer-python.git"
-LOG_FILE_ANALYZER_REPO = "https://github.com/joshuamaxdixon-cmd/log-file-analyzer.git"
+SYSTEM_HEALTH_REPO = "https://github.com/joshuamaxdixon-cmd/system-health-checker"
+CLOUD_LOG_ANALYZER_REPO = "https://github.com/joshuamaxdixon-cmd/cloud-log-analyzer-python"
+LOG_FILE_ANALYZER_REPO = "https://github.com/joshuamaxdixon-cmd/log-file-analyzer"
 
 _db_initialized = False
 
@@ -61,6 +61,23 @@ def portfolio_template_context(page_title):
 def get_projects():
     return [
         {
+            "slug": "unkue-translate",
+            "title": "Unkue Translate",
+            "description": "A language-access project starting in Liberia, including English and Kpelle. I built a reviewed phrase lookup for the development version.",
+            "tech_stack": "Reviewed phrase lookup, Language practice",
+            "status": "In development",
+            "status_color": "#885b20",
+            "project_url": "https://ageevolutionhq.com/products/unkue/",
+            "action": "View product preview",
+            "featured_work": {
+                "field": "Language access",
+                "decision": "Only reviewed phrases return an answer. An explicit gap is better than an unverified translation; free-form English–Kpelle translation is still in development.",
+                "image": "unkue-preview.webp",
+                "size": (432, 773),
+                "alt": "Unkue’s Winter interface showing a text field, microphone, and English and Kpelle language selectors.",
+            },
+        },
+        {
             "slug": "nexgen-healthcare",
             "title": "NexGEN Healthcare",
             "subtitle": "A multi-role clinical workflow system built to manage patient intake, staff coordination, provider handoffs, and modular product control.",
@@ -68,9 +85,18 @@ def get_projects():
             "status_color": "#22c55e",
             "description": "Workflow-first clinical operations platform built to improve patient intake, staff coordination, and provider handoffs through a structured, state-driven system.",
             "tech_stack": "AWS, EC2, CloudWatch, Python, Flask, SQLAlchemy, Gunicorn, HTML, CSS, JavaScript",
-            "github": "https://github.com/joshuamaxdixon-cmd/nexgen-healthcare",
+            "github": None,
             "project_url": "/projects/nexgen-healthcare",
-            "live_url": "https://nexgenhealthapp.com",
+            "live_url": "https://nexgenhealthapp.com/",
+            "featured_work": {
+                "field": "Healthcare workflows",
+                "summary": "I built intake and role-specific workspaces so front-desk staff, nurses, and providers can follow the same visit through each handoff.",
+                "decision": "One visit record governs every transition. Each workspace reads that state instead of keeping a separate queue that can fall out of sync.",
+                "image": "nexgen-check-in.webp",
+                "size": (760, 516),
+                "alt": "Public NexGEN check-in page with intake, queue, and provider workflows.",
+                "action": "Visit live product",
+            },
             "primary_button_text": "View Live Application",
             "project_highlights": [
                 "Canonical Workflow Engine",
@@ -166,6 +192,13 @@ def get_projects():
             "github": None,
             "project_url": "/projects/age-evolution",
             "live_url": "https://ageevolutionhq.com",
+            "featured_work": {
+                "field": "Cloud infrastructure",
+                "title": "Age Evolution on AWS",
+                "summary": "I deployed the company site with S3 and CloudFront behind a custom HTTPS domain.",
+                "decision": "A hosted form collects inquiries without a dedicated application server.",
+                "action": "Read infrastructure case study",
+            },
             "primary_button_text": "Live Site",
             "project_highlights": [
                 "Static Hosting on S3",
@@ -258,6 +291,38 @@ def get_projects():
             ],
         },
         {
+            "slug": "schoolvault",
+            "title": "SchoolVault",
+            "description": "I built the Howard Academy public website for SchoolVault’s education pilot in Liberia. Families can visit the school site today; internal document and approval workflows are still in development.",
+            "status": "Education pilot",
+            "status_color": "#28547c",
+            "tech_stack": "Flask, Jinja, HTML/CSS, Amazon S3",
+            "project_url": "https://howardacademyliberia.com/",
+            "action": "Visit live school website",
+            "featured_work": {
+                "field": "School publishing",
+                "decision": "Flask and Jinja generate static pages for S3, so school announcements don’t depend on a running Python server.",
+                "image": "howard-academy.webp",
+                "size": (800, 533),
+                "alt": "Howard Academy’s Mighty Eagles artwork from the public school website.",
+            },
+        },
+        {
+            "slug": "secure-file-drop",
+            "title": "Secure File Drop",
+            "description": "I contribute to a team building a file-sharing service. My merged work includes the FastAPI service and health check, the PostgreSQL user model, and its first database migration.",
+            "status": "In development",
+            "status_color": "#885b20",
+            "tech_stack": "FastAPI, PostgreSQL, SQLAlchemy, Alembic",
+            "github": "https://github.com/secure-filedrop/filedrop-system",
+            "project_url": "https://github.com/secure-filedrop/filedrop-system/pull/9",
+            "action": "Read my merged pull request",
+            "featured_work": {
+                "field": "Team contribution",
+                "decision": "Opening database connections on demand lets the API report process health separately from database readiness.",
+            },
+        },
+        {
             "slug": "cloud-monitor",
             "title": "Cloud Monitoring Platform on AWS",
             "subtitle": "Production-style AWS monitoring and infrastructure visibility platform",
@@ -283,14 +348,12 @@ def get_projects():
             "slug": "system-health-checker",
             "title": "System Health Checker",
             "subtitle": "Monitoring utility project",
-            "status": "Live",
-            "status_color": "#22c55e",
+            "status": "Source available",
+            "status_color": "#28547c",
             "description": "Tool for analyzing CPU, memory, and disk usage to provide real-time system visibility.",
             "tech_stack": "Python, System Monitoring, Scripting",
             "github": SYSTEM_HEALTH_REPO,
             "project_url": "/projects/system-health-checker",
-            "live_url": "https://github.com/joshuamaxdixon-cmd/system-health-checker",
-            "primary_button_text": "View Repository",
             "what_it_does": "Checks core system resources and produces a lightweight health report for troubleshooting and infrastructure awareness.",
             "why_it_matters": "Shows practical scripting skills for monitoring and foundational operations workflows used in cloud and DevOps roles.",
             "architecture": "Lightweight Python utility focused on local system inspection, resource analysis, and clear health reporting logic.",
@@ -305,14 +368,12 @@ def get_projects():
             "slug": "cloud-log-analyzer",
             "title": "Cloud Log Analyzer",
             "subtitle": "Log analysis and cloud operations project",
-            "status": "Live",
-            "status_color": "#22c55e",
+            "status": "Source available",
+            "status_color": "#28547c",
             "description": "Log analysis tool for detecting errors, warnings, and generating structured operational insights.",
             "tech_stack": "Python, Log Parsing, Infrastructure Analysis",
             "github": CLOUD_LOG_ANALYZER_REPO,
             "project_url": "/projects/cloud-log-analyzer",
-            "live_url": "/cloud-log-analyzer",
-            "primary_button_text": "View Project",
             "what_it_does": "Parses cloud or server-style logs, extracts useful signal, identifies issues, and summarizes operational events in a readable way.",
             "why_it_matters": "Highlights log analysis and troubleshooting skills that matter in DevOps, cloud operations, and reliability engineering.",
             "architecture": "Python-based log parsing workflow designed to extract operational insights from application and infrastructure logs.",
@@ -327,14 +388,12 @@ def get_projects():
             "slug": "log-file-analyzer",
             "title": "Log File Analyzer",
             "subtitle": "Foundational log analysis project",
-            "status": "Live",
-            "status_color": "#22c55e",
+            "status": "Source available",
+            "status_color": "#28547c",
             "description": "Tool for scanning and extracting meaningful operational data from raw log files.",
             "tech_stack": "Python, Log Analysis",
             "github": LOG_FILE_ANALYZER_REPO,
             "project_url": "/projects/log-file-analyzer",
-            "live_url": "https://github.com/joshuamaxdixon-cmd/log-file-analyzer",
-            "primary_button_text": "View Repository",
             "what_it_does": "Analyzes application and system log files to surface errors, warnings, and useful patterns for debugging.",
             "why_it_matters": "Demonstrates strong Python fundamentals and the operational mindset needed for cloud support and DevOps work.",
             "architecture": "Small Python-based log inspection tool focused on parsing files, identifying signal, and surfacing operational patterns.",
@@ -716,12 +775,13 @@ def base_styles():
       main{background:transparent}
 
       /* === HERO === */
-      .hero{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px;margin-bottom:56px}
-      .hero-main{position:relative;min-height:480px;display:flex;flex-direction:column}
-      .hero-content{position:relative;z-index:2;max-width:560px}
+      .hero{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;margin:8px 0 48px}
+      .hero-main{position:relative;min-width:0;display:flex;flex-direction:column}
+      .hero-content{position:relative;z-index:2}
+      .hero-identity{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:16px;margin-bottom:20px}
       .hero-tagline{font-size:11px;letter-spacing:0.2em;color:var(--muted-bright);font-weight:500;margin-bottom:32px}
       .hero-tagline .dot{color:var(--accent-bright);margin:0 6px}
-      h1.hero-name{font-size:clamp(56px,6.4vw,88px);font-weight:700;line-height:0.98;letter-spacing:-0.03em;margin-bottom:24px}
+      h1.hero-name{font-size:72px;font-weight:700;line-height:0.98;margin:0}
       h1.hero-name .first{color:var(--ink);display:block}
       h1.hero-name .last{background:linear-gradient(180deg,#93c5fd 0%,#3b82f6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;display:block}
       .hero-desc{color:var(--muted-bright);font-size:16px;line-height:1.6;margin-bottom:32px;max-width:460px}
@@ -734,9 +794,10 @@ def base_styles():
       .btn .arrow,.btn:hover .arrow{display:inline}
       .btn:hover .arrow{animation:arrowPop 0.2s ease forwards}
       @keyframes arrowPop{to{transform:translateX(3px)}}
-      .hero-visual{position:absolute;right:-40px;top:50%;transform:translateY(-50%);width:520px;height:480px;pointer-events:none}
-      #cubeCanvas{width:100%;height:100%}
-      .hero-side{display:grid;gap:14px;align-content:start}
+      .hero-visual{position:relative;width:100%;max-width:300px;aspect-ratio:1.35;justify-self:center;pointer-events:none}
+      #cubeCanvas,.cube-poster{position:absolute;inset:0;display:block;width:100%;height:100%}
+      .cube-poster{padding:8%}
+      .cube-ready .cube-poster{display:none}
 
       /* === TRUSTED BY === */
       .trusted{display:flex;align-items:center;gap:32px;margin:32px 0 0;flex-wrap:wrap}
@@ -745,43 +806,13 @@ def base_styles():
       .trusted-item:hover{color:var(--ink)}
       .trusted-item svg{width:18px;height:18px;opacity:0.85;flex-shrink:0}
 
-      /* === STATUS PANEL === */
-      .status-panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;backdrop-filter:blur(8px)}
-      .status-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid var(--border-soft)}
-      .status-title{font-size:11px;letter-spacing:0.18em;font-weight:500;color:var(--muted-bright);text-transform:uppercase}
-      .status-badge-pill{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--success-bright)}
-      .service-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border-soft)}
-      .service-row:last-of-type{border-bottom:none}
-      .service-name-wrap{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink-soft)}
-      .service-icon{width:24px;height:24px;border-radius:6px;background:rgba(59,130,246,0.1);display:flex;align-items:center;justify-content:center;color:var(--accent-bright);flex-shrink:0}
-      .service-icon svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-      .service-status{font-size:12px;color:var(--success-bright);font-weight:500;white-space:nowrap}
-      .deployment-velocity{margin-top:20px;padding-top:20px;border-top:1px solid var(--border-soft)}
-      .dv-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:11px;letter-spacing:0.18em;color:var(--muted-bright);text-transform:uppercase}
-      .dv-period{letter-spacing:0;text-transform:none;color:var(--muted)}
-      .dv-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-      .dv-stat{background:rgba(255,255,255,0.02);border:1px solid var(--border-soft);border-radius:8px;padding:12px 10px}
-      .dv-label{font-size:10px;color:var(--muted);margin-bottom:4px}
-      .dv-value{font-size:18px;font-weight:600;color:var(--ink)}
-
-      /* === INFRA CARD === */
-      .infra-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;backdrop-filter:blur(8px)}
-      .infra-card-header{font-size:11px;letter-spacing:0.18em;color:var(--muted-bright);text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-      .infra-live-badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--success-bright);letter-spacing:0.1em;font-weight:500}
-      .infra-meta{margin-bottom:8px}
-      .infra-region-row{display:flex;justify-content:space-between;align-items:center}
-      .infra-region{font-size:13px;color:var(--ink-soft);font-weight:500}
-      .infra-region-count{font-size:10px;color:var(--muted);letter-spacing:0.06em}
-      .infra-primary{font-size:11px;color:var(--accent-bright);display:flex;align-items:center;gap:5px;margin-top:3px}
-      .infra-primary::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent-bright);flex-shrink:0}
-      .map-container{position:relative;height:160px;margin:8px 0;border-radius:6px;overflow:hidden;background:rgba(2,6,14,0.6);border:1px solid rgba(59,130,246,0.08)}
-      #worldMap{width:100%;height:100%;display:block}
-      .infra-stats{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--border-soft);margin-top:4px}
-      .infra-stats>div{padding:8px 4px;text-align:center;border-right:1px solid var(--border-soft)}
-      .infra-stats>div:last-child{border-right:none}
-      .infra-stat-val{display:block;font-size:13px;font-weight:600;color:var(--ink);line-height:1.2}
-      .infra-stat-lbl{display:block;font-size:9px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-top:2px}
-
+      .runtime-panel{align-self:center;border-block:1px solid var(--border-strong);padding:22px 0}
+      .runtime-panel h2{font-size:22px;margin:6px 0 12px}
+      .runtime-panel dl{margin-bottom:8px}
+      .runtime-panel dt{font:12px/1.5 ui-monospace,monospace;color:var(--accent-bright);margin:14px 0 3px}
+      .runtime-panel dd{font-size:15px;color:var(--ink-soft);line-height:1.55}
+      .runtime-panel dd span{color:var(--accent-bright);margin:0 4px}
+      .degree-note{margin:14px 0 0;color:var(--muted-bright);font-size:14px}
       /* === SECTIONS === */
       section{margin-top:64px}
       .section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:24px;gap:16px}
@@ -790,52 +821,42 @@ def base_styles():
       .section-link{font-size:13px;color:var(--accent-bright);text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:gap 0.2s;white-space:nowrap}
       .section-link:hover{gap:10px}
 
-      /* === FEATURED GRID === */
-      .featured-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-      .feature-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;backdrop-filter:blur(8px);position:relative;overflow:hidden;transition:border-color 0.2s,transform 0.2s}
-      .feature-card:hover{border-color:var(--border-strong);transform:translateY(-2px)}
-      .feature-inner{display:grid;grid-template-columns:1fr 200px;gap:24px;align-items:start}
-      .feature-content{min-width:0}
-      .live-badge{display:inline-flex;align-items:center;gap:8px;padding:5px 11px;border-radius:999px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.3);font-size:10.5px;letter-spacing:0.12em;color:var(--success-bright);font-weight:500;margin-bottom:16px;text-transform:uppercase}
-      .feature-title{font-size:22px;font-weight:600;letter-spacing:-0.02em;margin-bottom:10px;color:var(--ink)}
-      .feature-desc{color:var(--muted-bright);font-size:13.5px;line-height:1.55;margin-bottom:18px}
-      .stack-label{font-size:10px;letter-spacing:0.18em;color:var(--muted);margin-bottom:10px;text-transform:uppercase}
-      .stack-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
-      .pill{padding:5px 11px;border-radius:6px;background:rgba(255,255,255,0.03);border:1px solid var(--border-soft);font-size:11.5px;color:var(--ink-soft);font-family:'JetBrains Mono','Courier New',monospace}
-      .stat-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px;margin-bottom:20px}
-      .stat-item .stat-label{font-size:10px;color:var(--muted);letter-spacing:0.05em;margin-bottom:4px}
-      .stat-item .stat-value{font-size:18px;font-weight:600;color:var(--ink)}
-      .feature-cta{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:8px;border:1px solid var(--border-strong);background:transparent;color:var(--ink);font-size:13px;font-weight:500;text-decoration:none;transition:background 0.2s}
-      .feature-cta:hover{background:rgba(59,130,246,0.08)}
-      .feature-cta svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transition:transform 0.2s}
-      .feature-cta:hover svg{transform:translateX(2px)}
-
-      /* === NEXGEN MOCKUP === */
-      .nexgen-mockup{width:200px;height:260px;background:#0d1424;border:1px solid var(--border-soft);border-radius:8px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.4);font-size:7px;flex-shrink:0}
-      .nm-header{background:#080d18;padding:5px 8px;display:flex;align-items:center;gap:5px;border-bottom:1px solid rgba(255,255,255,0.04)}
-      .nm-logo{width:9px;height:9px;border-radius:2px;background:linear-gradient(135deg,#3b82f6,#1e40af);flex-shrink:0}
-      .nm-title{color:var(--ink);font-weight:600;font-size:7.5px}
-      .nm-body{display:flex;flex:1;min-height:0}
-      .nm-sidebar{width:42px;background:#080d18;padding:5px 4px;border-right:1px solid rgba(255,255,255,0.04)}
-      .nm-nav-item{padding:3px 5px;border-radius:3px;color:var(--muted);font-size:6px;margin-bottom:2px}
-      .nm-nav-item.active{background:rgba(59,130,246,0.15);color:var(--accent-bright)}
-      .nm-main{flex:1;padding:5px;min-width:0}
-      .nm-section-title{color:var(--muted-bright);font-size:6px;font-weight:600;margin-bottom:3px;letter-spacing:0.05em}
-      .nm-cards{display:flex;gap:3px;margin-bottom:5px}
-      .nm-card{flex:1;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);border-radius:3px;padding:3px 4px;min-width:0}
-      .nm-card-label{font-size:5px;color:var(--muted)}
-      .nm-card-value{font-size:9px;font-weight:600;color:var(--ink);margin-top:1px}
-      .nm-list-item{display:flex;align-items:center;justify-content:space-between;padding:2px 3px;background:rgba(255,255,255,0.02);border-radius:2px;margin-bottom:2px;font-size:5.5px;color:var(--ink-soft)}
-      .nm-list-status{padding:1px 3px;border-radius:6px;background:rgba(16,185,129,0.15);color:var(--success-bright);font-size:5px}
-
-      /* === AGE EVOLUTION MOCKUP === */
-      .ae-mockup{width:200px;height:260px;border-radius:8px;overflow:hidden;position:relative;background:radial-gradient(circle at 50% 50%,rgba(20,55,75,0.4),#04060a);border:1px solid var(--border-soft);box-shadow:0 8px 24px rgba(0,0,0,0.4);flex-shrink:0}
-      #aeGlobeCanvas{position:absolute;inset:0;width:100%;height:100%}
-      .ae-overlay-card{position:absolute;bottom:14px;left:14px;right:14px;background:rgba(8,12,18,0.85);backdrop-filter:blur(8px);border:1px solid rgba(59,130,246,0.2);border-radius:6px;padding:8px 10px;font-size:8px;z-index:2}
-      .ae-overlay-label{font-size:6px;color:var(--accent-bright);letter-spacing:0.1em;margin-bottom:3px;text-transform:uppercase}
-      .ae-overlay-title{font-size:9px;color:var(--ink);font-weight:600;margin-bottom:5px}
-      .ae-overlay-desc{font-size:6.5px;color:var(--muted-bright);line-height:1.4;margin-bottom:6px}
-      .ae-overlay-btn{display:inline-block;background:var(--accent);color:white;font-size:6px;padding:3px 7px;border-radius:3px;font-weight:500}
+      /* === SELECTED WORK === */
+      .work-section-head{align-items:center}
+      .work-kicker,.work-meta{font:12px/1.5 ui-monospace,monospace;color:var(--accent-bright)}
+      .work-kicker{text-transform:uppercase}
+      .work-section-head h2{font-size:32px;line-height:1.15;margin:6px 0 8px}
+      .work-intro{max-width:60ch;font-size:15px}
+      .work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+      .work-entry{display:flex;flex-direction:column;min-width:0;border:1px solid var(--border-soft);border-radius:8px;background:var(--card);overflow:hidden}
+      .work-lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center}
+      .work-copy{padding:24px 28px;min-width:0}
+      .work-copy h3{margin:12px 0 8px;font-size:24px;line-height:1.2}
+      .work-copy p:not(.work-meta){font-size:16px;line-height:1.6;color:var(--ink-soft);max-width:64ch}
+      .work-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+      .work-status{color:var(--success-bright);font-family:inherit}
+      .work-status.in-dev{color:#f3c17c}
+      .work-decision{margin-top:12px}
+      .work-decision strong{display:block;color:var(--ink);font-size:14px}
+      .work-link{min-height:44px;display:inline-flex;align-items:center;gap:8px;color:var(--accent-bright);text-underline-offset:4px}
+      .work-link:hover,.work-link:focus-visible{color:var(--ink)}
+      .work-copy .work-link{margin-top:8px}
+      .work-art{position:relative;background:#0b1421}
+      .work-screen{display:block;width:100%;height:auto}
+      .work-art.unkue-translate{margin:20px 20px 20px 0;padding:16px 5%;display:grid;grid-template-columns:44% 1fr;align-items:center;justify-items:center;gap:12px;aspect-ratio:16/10;border:1px solid #29485d;border-radius:6px;overflow:hidden;background:#0b1b29 url('/static/img/unkue-winter-scene.webp') center bottom/cover no-repeat}
+      .unkue-translate .work-screen{width:auto;height:auto;max-width:100%;max-height:100%;min-height:0;border:1px solid #395970;border-radius:6px}
+      .unkue-signature{display:flex;flex-direction:column;align-items:center;gap:10px;color:#e5f5ff;font-weight:600;text-align:center}
+      .unkue-signature img{border-radius:8px}
+      .work-art:not(.unkue-translate),.delivery-art{margin:auto 28px 24px;border:1px solid var(--border-soft);border-radius:6px;overflow:hidden}
+      .work-art.nexgen-healthcare{max-height:220px}
+      .work-art.schoolvault img{max-height:224px;object-fit:contain;background:#091321}
+      .pr-art{border-left-color:#bd9bf3;background:#171421}
+      .pr-art small{color:#dac6f5}
+      .delivery-art{padding:22px;background:#0b1820;border-left:2px solid #63cbbf}
+      .delivery-art p{font:16px/1.5 ui-monospace,monospace;color:#cde8e4;margin:8px 0}
+      .delivery-art ol{display:flex;gap:8px;flex-wrap:wrap;list-style:none;color:var(--ink-soft);font:13px/1.5 ui-monospace,monospace}
+      .delivery-art li+li::before{content:'/';color:#63cbbf;margin-right:8px}
+      #projects,#education{scroll-margin-top:20px}
 
       .resume-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;border-top:1px solid var(--border);padding-top:24px}
       .resume-grid h3{font-size:18px;margin:0 0 10px;color:var(--ink)}
@@ -850,12 +871,14 @@ def base_styles():
       .projects-scroll{display:flex;gap:16px;width:100%;max-width:100%;overflow-x:auto;scroll-behavior:smooth;padding-bottom:6px;scrollbar-width:none}
       .projects-scroll::-webkit-scrollbar{display:none}
       .project-card{flex:0 0 240px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;backdrop-filter:blur(8px);transition:border-color 0.2s,transform 0.2s}
-      .project-card:hover{border-color:var(--border-strong);transform:translateY(-2px)}
+      a.project-card{display:block;text-decoration:none;border-color:var(--border-strong)}
+      a.project-card:hover,a.project-card:focus-visible{border-color:var(--accent-bright)}
+      .projects-scroll a:focus-visible{outline-offset:-4px}
       .project-icon{width:42px;height:42px;border-radius:10px;background:rgba(59,130,246,0.1);border:1px solid var(--border-soft);display:flex;align-items:center;justify-content:center;margin-bottom:18px;color:var(--accent-bright)}
       .project-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
       .project-title{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:8px}
       .project-desc{font-size:12.5px;color:var(--muted-bright);line-height:1.5;margin-bottom:14px;min-height:50px}
-      .project-status{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--success-bright)}
+      .project-status{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--accent-bright)}
       .carousel-arrow{position:absolute;right:-8px;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:var(--card-solid);border:1px solid var(--border-strong);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 0.2s,transform 0.15s;z-index:5}
       .carousel-arrow:hover{background:rgba(59,130,246,0.15);transform:translateY(-50%) scale(1.05)}
       .carousel-arrow svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
@@ -947,10 +970,7 @@ def base_styles():
       @media(max-width:1100px){
         .site-header{padding:14px 24px;gap:20px}
         .hero{grid-template-columns:1fr}
-        .hero-visual{position:relative;right:auto;top:auto;transform:none;width:100%;height:300px;margin-top:-20px}
-        .featured-grid{grid-template-columns:1fr}
-        .feature-inner{grid-template-columns:1fr}
-        .nexgen-mockup,.ae-mockup{width:100%;max-width:280px;height:300px;margin:0 auto}
+        .runtime-panel{display:none}
         .cap-grid{grid-template-columns:repeat(2,1fr);gap:24px}
         .contact-card{grid-template-columns:1fr;gap:20px}
         .systems-grid,.architecture-grid,.flow-panel{grid-template-columns:1fr}
@@ -964,22 +984,39 @@ def base_styles():
       }
       @media(max-width:700px){
         .container{padding:32px 20px 40px}
+        .work-grid,.work-lead{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+        .work-grid{gap:16px}
+        .work-lead{grid-column:auto}
+        .work-copy{padding:20px}
+        .work-art.unkue-translate,.work-art:not(.unkue-translate),.delivery-art{margin:0 20px 20px}
+        .work-section-head{display:block}
+        .work-section-head h2{font-size:26px}
+        .hero{margin:0}
+        .hero-tagline{margin-bottom:16px}
+        .hero .trusted{display:none}
+        #projects{margin-top:36px}
         .site-header{padding:14px 20px;gap:16px}
         .top-nav{display:none}
         .brand-copy{display:none}
         h1.hero-name{font-size:48px}
-        .stat-grid{grid-template-columns:1fr 1fr}
+        .hero-identity{gap:2px}
+        .hero-visual{max-width:160px;aspect-ratio:1}
         .cap-grid{grid-template-columns:1fr;gap:20px}
         .trusted{gap:16px}
-        .hero-ctas{flex-direction:column}
+        .hero-ctas{gap:8px}
+        .hero-ctas .btn{min-height:44px;padding:9px 12px}
         .project-grid{grid-template-columns:1fr}
         .carousel-arrow{display:none}
         .hero-buttons{flex-direction:column}
         .footer-inner{flex-direction:column;gap:8px;text-align:center}
       }
 
+      @media(max-width:370px){h1.hero-name{font-size:38px}}
       @media (prefers-reduced-motion: reduce) {
         html{scroll-behavior:auto}
+        #cubeCanvas{visibility:hidden}
+        .cube-ready .cube-poster{display:block}
+        .projects-scroll{scroll-behavior:auto}
         *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
       }
     </style>
@@ -1001,7 +1038,6 @@ def render_project_detail_page(project):
         "project_detail.html",
         **portfolio_template_context(f"{SITE_NAME} | {project['title']}"),
         project=project,
-        tech_stack_items=[skill.strip() for skill in project["tech_stack"].split(",")],
     )
 
 
@@ -1026,18 +1062,11 @@ def render_page(title, body_html):
 @app.route("/")
 def home():
     projects = get_projects()
-    featured = get_project_by_slug("nexgen-healthcare")
-    featured_infrastructure = get_project_by_slug("age-evolution")
-    additional_projects = [
-        project for project in projects
-        if project["slug"] not in ["nexgen-healthcare", "age-evolution"]
-    ]
     return render_template(
         "home.html",
         **portfolio_template_context(f"{SITE_NAME} | {OWNER_NAME}"),
-        featured=featured,
-        featured_infrastructure=featured_infrastructure,
-        projects=additional_projects,
+        featured_projects=[p for p in projects if "featured_work" in p],
+        projects=[p for p in projects if "featured_work" not in p],
         focus_items=[
             "Designing systems, not just features",
             "Building state-driven workflows",
