@@ -5,17 +5,19 @@
     <header>
         <p class="status-text" data-state="{{ project.status|lower }}">{{ project.status|capitalize }}</p>
         <h1 class="page-title">{{ project.title }}</h1>
-        <p class="page-intro">{{ project.subtitle }}</p>
+        <p class="page-intro">{{ project.subtitle or project.description }}</p>
         <div class="case-actions">
+            {% if project.preview_url %}<a class="btn btn-primary" href="{{ project.preview_url }}">{{ project.action }} <span aria-hidden="true">→</span></a>{% endif %}
             {% if project.live_url %}<a class="btn btn-primary" href="{{ project.live_url }}">{{ project.primary_button_text or 'Visit live product' }} →</a>{% endif %}
             {% if project.github %}<a class="{{ 'work-link' if project.live_url else 'btn btn-primary' }}" href="{{ project.github }}">View source code →</a>{% endif %}
         </div>
     </header>
-    <h2>Overview</h2><p>{{ project.overview or project.description }}</p>
+    {% if project.overview or project.subtitle %}<h2>Overview</h2><p>{{ project.overview or project.description }}</p>{% endif %}
     {% if project.what_it_does %}<p>{{ project.what_it_does }}</p>{% endif %}
     {% if project.what_makes_it_different %}<p>{{ project.what_makes_it_different }}</p>{% endif %}
-    <h2>Architecture</h2><p>{{ project.architecture }}</p>
-    <p class="stack-line"><strong>Stack:</strong> {{ project.tech_stack }}</p>
+    {% if project.architecture %}<h2>Architecture</h2><p>{{ project.architecture }}</p>
+    {% elif project.featured_work and project.featured_work.decision %}<h2>Engineering decision</h2><p>{{ project.featured_work.decision }}</p>{% endif %}
+    {% if project.tech_stack %}<p class="stack-line"><strong>Stack:</strong> {{ project.tech_stack }}</p>{% endif %}
     {% if project.core_systems %}
     <details><summary>Core systems</summary>
         {% for system in project.core_systems %}<h3>{{ system.title }}</h3><p>{{ system.body }}</p>{% endfor %}
@@ -30,7 +32,7 @@
     {% endif %}
     {% if project.demo_flow %}<h2>Workflow</h2><p><strong>{{ project.demo_flow }}</strong></p><p>{{ project.demo_flow_description }}</p>{% endif %}
     {% if project.key_features %}<h2>Key features</h2><ul>{% for item in project.key_features %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}
-    <h2>Why it matters</h2><p>{{ project.why_it_matters }}</p>
+    {% if project.why_it_matters %}<h2>Why it matters</h2><p>{{ project.why_it_matters }}</p>{% endif %}
     {% if project.outcomes %}<ul>{% for item in project.outcomes %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}
     {% if project.final_status %}<h2>Project status</h2><p>{{ project.final_status }}</p>{% endif %}
     <a class="work-link" href="/projects">← All work</a>

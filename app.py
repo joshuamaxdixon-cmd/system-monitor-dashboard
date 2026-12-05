@@ -62,15 +62,17 @@ def get_projects():
             "slug": "unkue-translate",
             "category": "Products",
             "title": "Unkue Translate",
-            "description": "A language-access project starting in Liberia, including English and Kpelle. I built a reviewed phrase lookup for the development version.",
-            "tech_stack": "Reviewed phrase lookup, Language practice",
+            "description": "Unkue Translate brings global languages and local languages and dialects together, starting in Liberia. It helps people translate text, have conversations, and read printed pages across languages. At its heart is a commitment to work with Liberian speakers so their languages are represented in the words and expressions they use every day.",
+            "directory_summary": "A language-access project connecting global and local languages, starting in Liberia.",
             "status": "In development",
             "status_color": "#885b20",
-            "project_url": "https://ageevolutionhq.com/products/unkue/",
+            "project_url": "/projects/unkue-translate",
+            "preview_url": "https://ageevolutionhq.com/products/unkue/",
             "action": "View product preview",
             "featured_work": {
                 "field": "Language access",
-                "decision": "Only reviewed phrases return an answer. An explicit gap is better than an unverified translation; free-form English–Kpelle translation is still in development.",
+                "summary": "Unkue Translate — where global languages meet local languages and dialects, starting with Liberia.",
+                "decision": "I started with an English–Kpelle phrase lookup that returns only human-reviewed wording. Missing phrases stay unanswered rather than guessed.",
                 "image": "unkue-preview.webp",
                 "size": (432, 773),
                 "alt": "Unkue’s Winter interface showing a text field, microphone, and English and Kpelle language selectors.",
@@ -1113,6 +1115,11 @@ def about_page():
         "about.html",
         **portfolio_template_context(f"About | {OWNER_NAME}"),
     )
+
+
+@app.route("/projects/unkue-translate")
+def unkue_project():
+    return render_project_detail_page(get_project_by_slug("unkue-translate"))
 
 
 @app.route("/projects/nexgen-healthcare")

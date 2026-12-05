@@ -18,10 +18,11 @@
         <article id="{{ project.slug }}">
             <span class="status-text" data-state="{{ project.status|lower }}">{{ project.status|capitalize }}</span>
             <h3>{{ detail.title or project.title }}</h3>
-            <p>{{ detail.summary or project.description }}</p>
-            {% if detail.decision %}<p class="decision">{{ detail.decision }}</p>{% endif %}
+            <p>{{ project.directory_summary or detail.summary or project.description }}</p>
+            {% if detail.decision and not project.preview_url %}<p class="decision">{{ detail.decision }}</p>{% endif %}
             <div class="directory-actions">
-                <a class="work-link" href="{{ project.project_url }}">{{ project.action or 'Read case study' }} <span aria-hidden="true">→</span></a>
+                <a class="work-link" href="{{ project.preview_url or project.project_url }}">{{ project.action or 'Read case study' }} <span aria-hidden="true">→</span></a>
+                {% if project.preview_url %}<a class="work-link quieter" href="{{ project.project_url }}">Project details</a>{% endif %}
                 {% if project.github %}<a class="work-link quieter" href="{{ project.github }}">Source code</a>{% endif %}
             </div>
         </article>
