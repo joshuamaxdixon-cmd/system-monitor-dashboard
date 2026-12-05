@@ -13,6 +13,7 @@
         </div>
     </header>
     {% if project.overview or project.subtitle %}<h2>Overview</h2><p>{{ project.overview or project.description }}</p>{% endif %}
+    {% if project.slug == 'unkue-translate' %}{% include "_unkue_highlights.html" %}{% endif %}
     {% if project.what_it_does %}<p>{{ project.what_it_does }}</p>{% endif %}
     {% if project.what_makes_it_different %}<p>{{ project.what_makes_it_different }}</p>{% endif %}
     {% if project.architecture %}<h2>Architecture</h2><p>{{ project.architecture }}</p>

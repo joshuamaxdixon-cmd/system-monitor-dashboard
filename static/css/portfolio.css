@@ -136,6 +136,9 @@
 .case-study h3 {font-size: 17px; margin: 14px 0 4px}
 .case-study p, .case-study li {color: var(--ink-soft); margin-bottom: 8px}
 .case-study ul {padding-left: 24px}
+.case-study .coverage-list {display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 6px 12px; margin: 4px 0 14px; padding: 0; list-style: none}
+.coverage-list li {display: flex; align-items: baseline; gap: 8px; margin: 0}
+.coverage-list [aria-hidden] {font-size: 0.9em}
 .case-study details {border-bottom: 1px solid var(--line); padding: 6px 0}
 .case-study summary {padding-block: 12px; color: var(--link); font-weight: 600; min-height: 44px}
 .case-study summary:hover {text-decoration: underline}
