@@ -1,7 +1,7 @@
 {% extends "layout.html" %}
 {% block content %}
 <article class="case-study">
-    <a class="work-link quieter" href="/projects">← Project directory</a>
+    <a class="work-link quieter" href="/projects">← All work</a>
     <header>
         <p class="status-text" data-state="{{ project.status|lower }}">{{ project.status|capitalize }}</p>
         <h1 class="page-title">{{ project.title }}</h1>
@@ -33,6 +33,6 @@
     <h2>Why it matters</h2><p>{{ project.why_it_matters }}</p>
     {% if project.outcomes %}<ul>{% for item in project.outcomes %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}
     {% if project.final_status %}<h2>Project status</h2><p>{{ project.final_status }}</p>{% endif %}
-    <a class="work-link" href="/projects">← Back to projects</a>
+    <a class="work-link" href="/projects">← All work</a>
 </article>
 {% endblock %}

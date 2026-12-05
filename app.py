@@ -48,12 +48,10 @@ def portfolio_template_context(page_title):
         "github_profile": GITHUB_PROFILE,
         "linkedin_profile": LINKEDIN_PROFILE,
         "nav_links": [
-            {"href": "/#top", "label": "Home"},
-            {"href": "/#projects", "label": "Projects"},
-            {"href": "/#architecture", "label": "Architecture"},
-            {"href": "/#skills", "label": "Skills"},
-            {"href": "/#about", "label": "About"},
-            {"href": "/#contact", "label": "Contact"},
+            {"href": "/", "label": "Home"},
+            {"href": "/projects", "label": "Work"},
+            {"href": "/about", "label": "About"},
+            {"href": "/contact", "label": "Contact"},
         ],
     }
 
@@ -62,6 +60,7 @@ def get_projects():
     return [
         {
             "slug": "unkue-translate",
+            "category": "Products",
             "title": "Unkue Translate",
             "description": "A language-access project starting in Liberia, including English and Kpelle. I built a reviewed phrase lookup for the development version.",
             "tech_stack": "Reviewed phrase lookup, Language practice",
@@ -79,6 +78,7 @@ def get_projects():
         },
         {
             "slug": "nexgen-healthcare",
+            "category": "Products",
             "title": "NexGEN Healthcare",
             "subtitle": "A multi-role clinical workflow system built to manage patient intake, staff coordination, provider handoffs, and modular product control.",
             "status": "LIVE",
@@ -183,6 +183,7 @@ def get_projects():
         },
         {
             "slug": "age-evolution",
+            "category": "Infrastructure & tools",
             "title": "Age Evolution — Production Frontend Infrastructure",
             "subtitle": "Live AWS-hosted landing page infrastructure with secure HTTPS and integrated waitlist capture.",
             "status": "LIVE",
@@ -292,6 +293,7 @@ def get_projects():
         },
         {
             "slug": "schoolvault",
+            "category": "Products",
             "title": "SchoolVault",
             "description": "I built the Howard Academy public website for SchoolVault’s education pilot in Liberia. Families can visit the school site today; internal document and approval workflows are still in development.",
             "status": "Education pilot",
@@ -309,6 +311,7 @@ def get_projects():
         },
         {
             "slug": "secure-file-drop",
+            "category": "Team contributions",
             "title": "Secure File Drop",
             "description": "I contribute to a team building a file-sharing service. My merged work includes the FastAPI service and health check, the PostgreSQL user model, and its first database migration.",
             "status": "In development",
@@ -324,6 +327,7 @@ def get_projects():
         },
         {
             "slug": "cloud-monitor",
+            "category": "Infrastructure & tools",
             "title": "Cloud Monitoring Platform on AWS",
             "subtitle": "Production-style AWS monitoring and infrastructure visibility platform",
             "status": "Live",
@@ -346,6 +350,7 @@ def get_projects():
         },
         {
             "slug": "system-health-checker",
+            "category": "Infrastructure & tools",
             "title": "System Health Checker",
             "subtitle": "Monitoring utility project",
             "status": "Source available",
@@ -366,6 +371,7 @@ def get_projects():
         },
         {
             "slug": "cloud-log-analyzer",
+            "category": "Infrastructure & tools",
             "title": "Cloud Log Analyzer",
             "subtitle": "Log analysis and cloud operations project",
             "status": "Source available",
@@ -386,6 +392,7 @@ def get_projects():
         },
         {
             "slug": "log-file-analyzer",
+            "category": "Infrastructure & tools",
             "title": "Log File Analyzer",
             "subtitle": "Foundational log analysis project",
             "status": "Source available",
@@ -1061,89 +1068,50 @@ def render_page(title, body_html):
 
 @app.route("/")
 def home():
-    projects = get_projects()
+    by_slug = {p["slug"]: p for p in get_projects()}
     return render_template(
         "home.html",
         **portfolio_template_context(f"{SITE_NAME} | {OWNER_NAME}"),
-        featured_projects=[p for p in projects if "featured_work" in p],
-        projects=[p for p in projects if "featured_work" not in p],
-        focus_items=[
-            "Designing systems, not just features",
-            "Building state-driven workflows",
-            "Deploying real infrastructure on AWS",
-            "Creating reliable, production-style applications",
-        ],
-        skill_groups=[
-            {
-                "title": "Cloud & Infrastructure",
-                "skills": [
-                    "AWS Architecture",
-                    "EC2 / S3 / CloudFront",
-                    "Route 53 / ACM / ALB",
-                    "VPC / Security Groups",
-                    "System Design",
-                ],
-            },
-            {
-                "title": "Backend Engineering",
-                "skills": [
-                    "Python / Flask / Gunicorn",
-                    "REST API Development",
-                    "SQLAlchemy",
-                    "Workflow & State Engines",
-                    "Service Integration",
-                ],
-            },
-            {
-                "title": "DevOps & Deployment",
-                "skills": [
-                    "GitHub Actions CI/CD",
-                    "Automated Deployments",
-                    "Environment Management",
-                    "Rollback & Recovery",
-                    "Release Discipline",
-                ],
-            },
-            {
-                "title": "Monitoring & Reliability",
-                "skills": [
-                    "CloudWatch / Logging",
-                    "Health Checks / Alerting",
-                    "Incident Response",
-                    "Failure Diagnosis",
-                    "Runtime Troubleshooting",
-                ],
-            },
-            {
-                "title": "Product & Operations",
-                "skills": [
-                    "Workflow Design",
-                    "Feature Flag Systems",
-                    "User Experience Flow",
-                    "Operational Tools",
-                    "AI-Assisted Engineering",
-                ],
-            },
-            {
-                "title": "Systems & Networking",
-                "skills": [
-                    "Nginx / reverse proxy awareness",
-                    "Port/service troubleshooting",
-                    "DNS / SSL/TLS debugging",
-                    "Server-side dependency repair",
-                    "Process/service restart flow",
-                ],
-            },
-        ],
+        featured_projects=[by_slug["nexgen-healthcare"], by_slug["unkue-translate"]],
+        legacy_destinations={
+            "education": "/about#education", "about": "/about", "about-heading": "/about",
+            "skills": "/about#skills", "capabilities": "/about#skills",
+            "architecture": "/projects#architecture", "tools-heading": "/projects#architecture",
+            "schoolvault": "/projects#schoolvault", "secure-file-drop": "/projects#secure-file-drop",
+            "age-evolution": "/projects#age-evolution", "additional-work-heading": "/projects#academic",
+            "contact": "/contact", "contact-heading": "/contact",
+        },
     )
 
 
 @app.route("/projects")
 def projects_page():
+    projects = get_projects()
+    groups = [
+        (anchor, label, [p for p in projects if p["category"] == label])
+        for anchor, label in [
+            ("products", "Products"),
+            ("architecture", "Infrastructure & tools"),
+            ("team", "Team contributions"),
+        ]
+    ]
     return render_template(
         "projects.html",
-        **portfolio_template_context(f"{SITE_NAME} | Projects"),
-        projects=get_projects(),
+        **portfolio_template_context(f"Work | {SITE_NAME}"),
+        groups=groups,
+    )
+
+
+@app.route("/work")
+def work_alias():
+    return redirect("/projects", code=301)
+
+
+@app.route("/about")
+def about_page():
+    return render_template(
+        "about.html",
+        **portfolio_template_context(f"About | {OWNER_NAME}"),
     )
 
 

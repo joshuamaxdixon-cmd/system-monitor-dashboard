@@ -1,19 +1,54 @@
 {% extends "layout.html" %}
 {% block content %}
-<h1 class="page-title">Project directory</h1>
-<p class="page-intro">Products, team contributions, and the tools I use to run them.</p>
-<div class="directory">
-    {% for project in projects %}
-    <article>
-        <p class="status-text" data-state="{{ project.status|lower }}">{{ project.status|capitalize }}</p>
-        <h2>{{ project.featured_work.title if project.featured_work and project.featured_work.title else project.title }}</h2>
-        <p>{{ project.featured_work.summary if project.featured_work and project.featured_work.summary else project.description }}</p>
-        <p class="stack-line">{{ project.tech_stack }}</p>
-        <div class="directory-actions">
-            <a class="work-link" href="{{ project.project_url }}">{{ project.action or 'Read case study' }} <span aria-hidden="true">→</span></a>
-            {% if project.github %}<a class="work-link quieter" href="{{ project.github }}">Source code</a>{% endif %}
+<header class="page-heading">
+    <h1 class="page-title">Work</h1>
+    <p class="page-intro">Products I build at Age Evolution (Core System Intelligence), the infrastructure behind them, and my work with other engineering teams.</p>
+    <nav class="work-jumps" aria-label="Work categories">
+        {% for anchor, label, items in groups %}<a href="#{{ anchor }}">{{ label }}</a>{% endfor %}
+        <a href="#academic">Academic projects</a>
+    </nav>
+</header>
+{% for anchor, label, items in groups %}
+<section class="work-group" id="{{ anchor }}" aria-labelledby="{{ anchor }}-heading">
+    <h2 class="band-title" id="{{ anchor }}-heading">{{ label }}</h2>
+    {% if anchor == 'architecture' %}<p class="work-intro">This portfolio runs on EC2 behind a load balancer. Flask and Gunicorn run in a separate service from NexGEN, with a homepage check after each deployment.</p>{% endif %}
+    <div class="directory">
+        {% for project in items %}
+        {% set detail = project.featured_work|default({}) %}
+        <article id="{{ project.slug }}">
+            <span class="status-text" data-state="{{ project.status|lower }}">{{ project.status|capitalize }}</span>
+            <h3>{{ detail.title or project.title }}</h3>
+            <p>{{ detail.summary or project.description }}</p>
+            {% if detail.decision %}<p class="decision">{{ detail.decision }}</p>{% endif %}
+            <div class="directory-actions">
+                <a class="work-link" href="{{ project.project_url }}">{{ project.action or 'Read case study' }} <span aria-hidden="true">→</span></a>
+                {% if project.github %}<a class="work-link quieter" href="{{ project.github }}">Source code</a>{% endif %}
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% if anchor == 'architecture' %}
+    <a class="work-link" href="https://github.com/joshuamaxdixon-cmd/system-monitor-dashboard/blob/main/.github/workflows/deploy.yml">View deployment workflow on GitHub →</a>
+    {% endif %}
+</section>
+{% endfor %}
+<section class="work-group" id="academic" aria-labelledby="additional-work-heading">
+    <div class="section-head">
+        <div>
+            <h2 class="band-title" id="additional-work-heading">Academic projects</h2>
         </div>
-    </article>
-    {% endfor %}
-</div>
+    </div>
+    <div class="resume-grid">
+        <article>
+            <h3>Java Inventory Application</h3>
+            <p class="resume-meta">WGU academic project · Java 17, Spring Boot, JPA, Thymeleaf, H2, JUnit</p>
+            <p>Extended a starter application with part and product forms, inventory-range validation, stock updates, and purchase confirmations. Added unit tests for minimum and maximum inventory values.</p>
+        </article>
+        <article>
+            <h3>Linux Administration Automation</h3>
+            <p class="resume-meta">WGU academic lab · Bash, Ubuntu/Debian</p>
+            <p>Scripts for logged package updates, user and group administration with deletion safeguards, network and DNS checks, and archive integrity verification, documented in an operational runbook.</p>
+        </article>
+    </div>
+</section>
 {% endblock %}

@@ -76,7 +76,7 @@
 .status-text::before {content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor}
 .status-text[data-state="live"] {color: #80e5b5}
 .status-text[data-state="in development"] {color: #f4ce87}
-.feature-copy h3, .directory h2 {font-size: 22px; line-height: 1.2; margin: 8px 0}
+.feature-copy h3, .directory h3 {font-size: 22px; line-height: 1.2; margin: 8px 0}
 .feature-copy > p:not(.feature-meta), .directory article > p:not(.status-text) {color: var(--ink-soft); line-height: 1.55; max-width: 65ch}
 .feature-copy .decision {margin: 8px 0 4px; color: var(--muted-bright)}
 .flagship .card-action {margin-top: auto}
@@ -111,6 +111,23 @@
 .directory, .case-actions {margin-top: 18px}
 .directory article {display: flex; flex-direction: column; align-items: start; padding: 20px 0 10px; border-top: 1px solid var(--line)}
 .directory-actions {margin-top: auto}
+.directory .decision {padding-top: 8px}
+.directory-actions a {margin-top: 6px}
+.page-heading {margin: 0 0 26px}
+.work-group {margin-top: 34px}
+.work-group .directory {margin-top: 12px}
+.work-group .resume-grid {border-top-color: var(--line)}
+.work-jumps {display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 12px}
+.work-jumps a {display: inline-flex; align-items: center; min-height: 44px; color: var(--link); text-underline-offset: 4px}
+.about-columns section {margin: 0}
+.about-columns h2 {margin-bottom: 18px}
+.toolkit {max-width: 70ch; margin-top: 28px}
+.all-work {margin-top: 8px}
+.home-contact {margin-top: 24px; border-block: 1px solid var(--line); padding: 10px 0}
+.legacy-destination {display: none}
+.legacy-destination:target {display: inline-flex}
+.site-header nav a[aria-current] {color: var(--link); text-decoration: underline; text-underline-offset: 6px}
+
 .stack-line {font-size: 14px; color: var(--muted-bright); margin-block: 10px}
 .quieter {color: var(--ink-soft)}
 .case-study {max-width: 74ch; margin-inline: auto}
@@ -143,7 +160,7 @@
     .flagship .work-art {height: 162px}
     .index-entry {grid-template-columns: 44px minmax(0,1fr); gap: 10px; padding-block: 16px 6px}
     .index-entry .work-art, .index-entry .company-mark, .file-mark {width: 44px; height: 44px}
-    .feature-copy h3, .directory h2 {font-size: 20px}
+    .feature-copy h3, .directory h3 {font-size: 20px}
     .tool-list a {padding-inline: 2px}
     .tool-list span {white-space: normal; text-align: right}
     .work-section-head h2, .band-title {font-size: 24px}

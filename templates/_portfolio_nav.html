@@ -1,9 +1,11 @@
 {% macro destinations() %}
-    {% for link in nav_links %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}
+    {% for link in nav_links %}
+        <a href="{{ link.href }}"{% if request.path == link.href %} aria-current="page"{% elif link.href == '/projects' and request.path.startswith('/projects/') %} aria-current="location"{% endif %}>{{ link.label }}</a>
+    {% endfor %}
 {% endmacro %}
 <div class="site-header-outer">
 <header class="site-header">
-    <a class="brand-lockup" href="/#top" aria-label="Cloud With Josh home">
+    <a class="brand-lockup" href="/" aria-label="Cloud With Josh home">
         <span class="brand-mark">JMD</span>
         <span class="brand-copy">Cloud &amp; Systems Engineer</span>
     </a>
